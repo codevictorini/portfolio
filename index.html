@@ -4,140 +4,83 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#080808" />
-  <meta name="description" content="Projecten van Victorini: kleine tools, browserextensies en dingen die leuk zijn om te bouwen." />
-  <title>Victorini — ik bouw dingen</title>
+  <meta name="description" content="Portfolio van Victorini: browserextensies en kleine webprojecten." />
+  <title>Victorini’s Work</title>
   <link rel="icon" href="assets/favicon.png" type="image/png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="page-grain" aria-hidden="true"></div>
-  <div class="scroll-line" aria-hidden="true"><span id="scroll-progress"></span></div>
-
   <header class="site-header">
-    <a class="wordmark" href="#top" aria-label="Victorini’s Work, naar boven">
-      <img class="brand-logo" src="assets/victorinis-work.png" alt="Victorini’s Work" />
+    <a class="brand" href="#top" aria-label="Victorini’s Work, naar boven">
+      <img src="assets/victorinis-work.png" alt="Victorini’s Work" />
     </a>
-    <nav class="main-nav" aria-label="Hoofdnavigatie">
-      <a href="#werk">Werk <span>03</span></a>
+    <nav aria-label="Hoofdnavigatie">
+      <a href="#werk">Werk</a>
       <a href="#over">Over</a>
-      <a class="nav-contact" href="https://github.com/codevictorini" target="_blank" rel="noreferrer">Zeg hallo <span aria-hidden="true">↗</span></a>
+      <a href="#contact">Contact</a>
     </nav>
-    <button class="menu-toggle" type="button" aria-label="Menu openen" aria-expanded="false"><i></i><i></i></button>
   </header>
 
   <main id="top">
-    <section class="hero section-wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> Een kleine hoek van het internet</p>
-        <h1 id="hero-title">Ik bouw<br />dingen die<br /><span class="handline">ik zelf wil gebruiken<svg viewBox="0 0 410 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17 C72 4 121 19 197 11 S323 3 405 13" /></svg></span><span class="period">.</span></h1>
-        <div class="hero-bottom">
-          <p>Browserextensies, kleine webprojecten en af en toe een idee dat uit de hand loopt.</p>
-          <a class="round-link" href="#werk" aria-label="Bekijk mijn werk"><span>↓</span></a>
-        </div>
-      </div>
-
-      <div class="hero-art" aria-label="Een speelse mockup van een browserextensie">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="scribble-star" aria-hidden="true">✳</div>
-        <div class="note note-top">gemaakt uit<br />nieuwsgierigheid <span>↙</span></div>
-        <div class="browser-card float-card">
-          <div class="browser-top"><div class="browser-dots"><b></b><b></b><b></b></div><span>smartschool.be</span><span class="browser-plus">+</span></div>
-          <div class="mock-page">
-            <div class="mock-brand"><img src="assets/smartschool-mod.png" alt="" /><span>mijn werkplek</span><b>•••</b></div>
-            <div class="mock-greeting"><span>JOUW PAGINA, JOUW REGELS</span><strong>Een beetje meer<br />jij.</strong></div>
-            <div class="mock-setting"><span class="setting-badge">Aa</span><span><b>Naam aanpassen</b><small>Zo wordt het persoonlijk</small></span><i class="toggle"><u></u></i></div>
-            <div class="mock-setting"><span class="setting-badge color-badge">✳</span><span><b>Eigen kleuren</b><small>Kies je eigen sfeer</small></span><i class="toggle is-on"><u></u></i></div>
-          </div>
-        </div>
-        <div class="sticker">geen<br />gedoe <span>☺</span></div>
-        <div class="art-caption"><span>fig. 01</span> een idee wordt een knop</div>
-      </div>
-      <div class="hero-index"><span>01 / 03</span><span>scroll maar een stukje</span><span>↘</span></div>
+    <section class="intro">
+      <p class="kicker">Portfolio</p>
+      <h1>Ik maak browserextensies<br />en kleine webprojecten.</h1>
+      <p class="intro-text">Ik ben Victorini. Hier vind je een paar dingen waar ik aan heb gewerkt.</p>
+      <a class="plain-link" href="#werk">Bekijk mijn werk <span aria-hidden="true">↓</span></a>
     </section>
 
-    <div class="ticker" aria-label="Dingen maken, testen, opnieuw proberen">
-      <div class="ticker-track"><span>DINGEN MAKEN</span><b>✳</b><span>KIJKEN WAT ER GEBEURT</span><b>✳</b><span>OPNIEUW PROBEREN</span><b>✳</b><span>DINGEN MAKEN</span><b>✳</b><span>KIJKEN WAT ER GEBEURT</span><b>✳</b><span>OPNIEUW PROBEREN</span><b>✳</b></div>
-    </div>
-
-    <section class="work section-wrap" id="werk" aria-labelledby="work-title">
-      <div class="section-heading reveal">
-        <div><p class="eyebrow">Een paar dingen van mij</p><h2 id="work-title">Van idee naar<br /><span>iets dat werkt.</span></h2></div>
-        <p class="heading-aside">Niet alles is groot.<br />Wel zelf gemaakt.</p>
-        <svg class="heading-doodle" viewBox="0 0 76 60" aria-hidden="true"><path d="M5 12c17-11 42-8 56 7 11 12 5 26-7 28-13 2-20-9-12-17 6-6 17-4 24 2"/><path d="m57 25 10 8 7-11"/></svg>
+    <section class="work" id="werk" aria-labelledby="work-title">
+      <div class="section-heading">
+        <h2 id="work-title">Projecten</h2>
+        <p>Een paar projecten rond Smartschool.</p>
       </div>
 
-      <article class="project project-feature reveal" data-tilt>
-        <div class="project-info">
-          <div class="project-meta"><span>01</span><span>Browserextensie</span><span class="meta-dot">●</span></div>
-          <div class="project-name"><img src="assets/yalsify.png" alt="" /><h3>yalsify</h3></div>
-          <p>Smartschool, maar dan meer van jezelf. Yalsify stopt handige extra’s op één plek: van je puntenoverzicht en timer tot notities en mini-games.</p>
-          <div class="tag-list"><span>Chrome</span><span>Firefox</span><span>voor Smartschool</span></div>
-          <a class="text-link" href="https://chromewebstore.google.com/detail/smartschool-yalsify/milkjfkemfcabnobbbobmimndgbfgmcp" target="_blank" rel="noreferrer">Bekijk Yalsify <span>↗</span></a>
+      <article class="project">
+        <img class="project-logo" src="assets/yalsify.png" alt="Yalsify-logo" />
+        <div class="project-copy">
+          <p class="project-type">Browserextensie</p>
+          <h3>Yalsify</h3>
+          <p>Een Smartschool-extensie met onder meer een puntenoverzicht, timer, notities en mini-games.</p>
         </div>
-        <div class="project-visual yals-visual" aria-hidden="true">
-          <div class="visual-label">kleine dingen, handig bij elkaar</div>
-          <div class="yals-window">
-            <div class="yals-window-top"><span class="yals-logo"><img src="assets/yalsify.png" alt="" /></span><span>mijn snelmenu</span><span class="mini-menu">···</span></div>
-            <div class="yals-welcome">Hey! <span>✳</span><small>Wat gaan we doen?</small></div>
-            <div class="yals-tools"><div><i>▤</i><span>Punten</span></div><div><i>◷</i><span>Timer</span></div><div><i>✎</i><span>Notities</span></div><div><i>▦</i><span>Flashcards</span></div></div>
-            <div class="yals-game"><span>even pauze?</span><b>snake <em>→</em></b><div class="pixel-snake">▪ ▪ ▪ <strong>●</strong></div></div>
-          </div>
-          <span class="visual-spark">✳</span><span class="visual-sticker">speel<br />even ☻</span>
-        </div>
+        <a class="project-link" href="https://chromewebstore.google.com/detail/smartschool-yalsify/milkjfkemfcabnobbbobmimndgbfgmcp" target="_blank" rel="noreferrer">Chrome Web Store <span aria-hidden="true">↗</span></a>
       </article>
 
-      <div class="project-grid">
-        <article class="project project-mod reveal" data-tilt>
-          <div class="project-visual mod-visual" aria-hidden="true">
-            <div class="mod-toolbar"><img src="assets/smartschool-mod.png" alt="" /><span>smartschool.be</span><b>•••</b></div>
-            <div class="mod-panel"><div class="mod-panel-title"><span>⚙</span> jouw instellingen</div><div class="mod-row"><i>Aa</i><span><b>Weergavenaam</b><small>Zelf kiezen</small></span><b class="row-arrow">↗</b></div><div class="mod-row"><i>◉</i><span><b>Profiel & thema</b><small>Pas het aan</small></span><b class="row-arrow">↗</b></div><div class="mod-row"><i>⌘</i><span><b>Eigen CSS</b><small>Voor de knutselaars</small></span><b class="row-arrow">↗</b></div></div>
-            <div class="mod-scribble">jouw stijl <span>↗</span></div>
-          </div>
-          <div class="project-info">
-            <div class="project-meta"><span>02</span><span>Browserextensie</span></div>
-            <div class="project-name"><img src="assets/smartschool-mod.png" alt="" /><h3>Smartschool Mod</h3></div>
-            <p>Een paar instellingen die Smartschool nét wat persoonlijker maken. Profielfoto, naam, kleuren of eigen CSS — alles wordt in je eigen browser toegepast.</p>
-            <div class="tag-list"><span>Chrome</span><span>Edge</span><span>Firefox</span></div>
-            <a class="text-link" href="https://github.com/codevictorini/Smartschool-Mod" target="_blank" rel="noreferrer">Bekijk op GitHub <span>↗</span></a>
-          </div>
-        </article>
+      <article class="project">
+        <img class="project-logo" src="assets/smartschool-mod.png" alt="Smartschool Mod-logo" />
+        <div class="project-copy">
+          <p class="project-type">Browserextensie</p>
+          <h3>Smartschool Mod</h3>
+          <p>Pas de weergave van Smartschool aan met je eigen naam, profielfoto, kleuren en CSS.</p>
+        </div>
+        <a class="project-link" href="https://github.com/codevictorini/Smartschool-Mod" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </article>
 
-        <article class="project project-punt reveal" data-tilt>
-          <div class="project-visual punt-visual" aria-hidden="true">
-            <img class="punt-mark" src="assets/puntklik.png" alt="" />
-            <div class="click-target"><span>klik!</span><i></i></div>
-            <div class="punt-card"><span>SMARTSCHOOL</span><b>punt<br />voor<br />punt<span class="punt-dot">.</span></b><div class="punt-sparkles">✳ &nbsp; ✦ &nbsp; ✳</div></div>
-            <div class="hand-arrow">↙</div>
-          </div>
-          <div class="project-info">
-            <div class="project-meta"><span>03</span><span>Nieuw project</span></div>
-            <div class="project-name"><img src="assets/puntklik.png" alt="" /><h3>PuntKlik</h3></div>
-          <p>Een project van mij met Smartschool-punten als onderwerp. Ik houd deze plek bij terwijl PuntKlik verder groeit.</p>
-            <div class="tag-list"><span>Smartschool</span><span>browserextensie</span></div>
-            <a class="text-link" href="https://chromewebstore.google.com/search/PuntKlik" target="_blank" rel="noreferrer">Zoek PuntKlik <span>↗</span></a>
-          </div>
-        </article>
-      </div>
+      <article class="project">
+        <img class="project-logo" src="assets/puntklik.png" alt="PuntKlik-logo" />
+        <div class="project-copy">
+          <p class="project-type">Browserextensie</p>
+          <h3>PuntKlik</h3>
+          <p>Een project van mij rond Smartschool-punten.</p>
+        </div>
+        <a class="project-link" href="https://chromewebstore.google.com/search/PuntKlik" target="_blank" rel="noreferrer">Chrome Web Store <span aria-hidden="true">↗</span></a>
+      </article>
     </section>
 
-    <section class="about section-wrap" id="over" aria-labelledby="about-title">
-      <div class="about-sticker reveal"><span class="sticker-top">MAAKSELS<br />VAN</span><span class="sticker-name">victorini</span><span class="sticker-smile">✳</span><span class="sticker-bottom">EN EEN BEETJE KOFFIE</span></div>
-      <div class="about-copy reveal"><p class="eyebrow">Hoi, ik ben Victorini</p><h2 id="about-title">Nieuwsgierig<br />naar hoe dingen<br /><span>in elkaar zitten.</span></h2><p>Ik begin vaak met een klein idee. Dan wat code, een hoop proberen en uiteindelijk iets dat je kunt gebruiken. Vooral browserextensies vind ik leuk — je kunt meteen zien wat je hebt veranderd.</p><a class="text-link" href="https://github.com/codevictorini" target="_blank" rel="noreferrer">Meer op GitHub <span>↗</span></a></div>
-      <div class="about-side reveal"><span class="about-side-mark">“</span><p>Moet dat knopje<br />echt zo saai zijn?</p><span class="about-side-caption">— meestal het begin</span></div>
+    <section class="about" id="over" aria-labelledby="about-title">
+      <h2 id="about-title">Over</h2>
+      <p>Ik maak tools voor Smartschool en probeer graag nieuwe ideeën uit. Deze pagina is een overzicht van mijn projecten.</p>
     </section>
 
-    <section class="contact section-wrap reveal" id="contact">
-      <div><p class="eyebrow">Nog lang niet klaar</p><h2>Er komt vast<br />nog iets <span>bij.</span></h2></div>
-      <a class="contact-button" href="https://github.com/codevictorini" target="_blank" rel="noreferrer"><span>Volg wat ik maak</span><b>↗</b></a>
-      <div class="contact-squiggle" aria-hidden="true">〰</div>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Meer zien?</h2>
+      <p>Op GitHub staan mijn projecten en code.</p>
+      <a class="plain-link" href="https://github.com/codevictorini" target="_blank" rel="noreferrer">GitHub-profiel <span aria-hidden="true">↗</span></a>
     </section>
   </main>
 
-  <footer class="site-footer"><a class="wordmark" href="#top" aria-label="Victorini’s Work, naar boven"><img class="brand-logo" src="assets/victorinis-work.png" alt="Victorini’s Work" /></a><span>met de hand gemaakt <i>✳</i> 2026</span><a href="#top">helemaal terug ↑</a></footer>
+  <footer class="site-footer">
+    <img src="assets/victorinis-work.png" alt="Victorini’s Work" />
+    <a href="#top">Terug naar boven ↑</a>
+  </footer>
 </body>
 </html>
