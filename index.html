@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#080808" />
-  <meta name="description" content="Portfolio van Victorini: browserextensies en kleine webprojecten." />
+  <meta name="description" content="Portfolio van Victorini: browserextensies voor Smartschool." />
   <title>Victorini’s Work</title>
   <link rel="icon" href="assets/favicon.png" type="image/png" />
   <link rel="stylesheet" href="style.css" />
@@ -15,72 +15,78 @@
       <img src="assets/victorinis-work.png" alt="Victorini’s Work" />
     </a>
     <nav aria-label="Hoofdnavigatie">
-      <a href="#werk">Werk</a>
+      <a href="#projecten">Projecten</a>
       <a href="#over">Over</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main id="top">
-    <section class="intro">
-      <p class="kicker">Victorini’s portfolio</p>
-      <h1>Ik maak dingen voor het web,<br />vooral rond Smartschool.</h1>
-      <p class="intro-text">Dit zijn een paar projecten van mij.</p>
-      <a class="plain-link" href="#werk">Bekijk mijn werk <span aria-hidden="true">↓</span></a>
+    <section class="hero" aria-labelledby="intro-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Portfolio <span>/</span> Victorini</p>
+        <h1 id="intro-title">Browserextensies<br />voor Smartschool.</h1>
+        <p class="hero-text">Ik ben Victorini. Hier staan een paar projecten die ik maak en waar ik aan werk.</p>
+        <a class="button" href="#projecten">Bekijk projecten <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-mark">
+        <img src="assets/victorinis-work.png" alt="Victorini’s Work" />
+      </div>
     </section>
 
-    <section class="work" id="werk" aria-labelledby="work-title">
+    <section class="projects" id="projecten" aria-labelledby="projects-title">
       <div class="section-heading">
-        <h2 id="work-title">Projecten</h2>
-        <p>Browserextensies en kleine projecten.</p>
+        <div>
+          <p class="eyebrow">Mijn werk</p>
+          <h2 id="projects-title">Projecten</h2>
+        </div>
+        <p>Browserextensies en projecten rond Smartschool.</p>
       </div>
 
-      <article class="project">
-        <img class="project-logo" src="assets/yalsify.png" alt="Yalsify-logo" />
-        <div class="project-copy">
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-top"><img src="assets/yalsify.png" alt="Yalsify-logo" /><span>01</span></div>
           <p class="project-type">Browserextensie</p>
           <h3>Yalsify</h3>
-          <p>Puntenoverzicht, timer, notities en mini-games in één Smartschool-extensie.</p>
-        </div>
-        <a class="project-link" href="https://chromewebstore.google.com/detail/smartschool-yalsify/milkjfkemfcabnobbbobmimndgbfgmcp" target="_blank" rel="noreferrer">Chrome Web Store <span aria-hidden="true">↗</span></a>
-      </article>
+          <p class="project-description">Puntenoverzicht, timer, notities en mini-games in één Smartschool-extensie.</p>
+          <a class="project-link" href="https://chromewebstore.google.com/detail/smartschool-yalsify/milkjfkemfcabnobbbobmimndgbfgmcp" target="_blank" rel="noreferrer">Chrome Web Store <span aria-hidden="true">↗</span></a>
+        </article>
 
-      <article class="project">
-        <img class="project-logo" src="assets/smartschool-mod.png" alt="Smartschool Mod-logo" />
-        <div class="project-copy">
+        <article class="project-card">
+          <div class="project-top"><img src="assets/smartschool-mod.png" alt="Smartschool Mod-logo" /><span>02</span></div>
           <p class="project-type">Browserextensie</p>
           <h3>Smartschool Mod</h3>
-          <p>Pas je weergavenaam, profielfoto, paginatitel en kleuren aan. Je kunt ook eigen CSS gebruiken.</p>
-        </div>
-        <a class="project-link" href="https://github.com/codevictorini/Smartschool-Mod" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-      </article>
+          <p class="project-description">Pas je weergavenaam, profielfoto, paginatitel en kleuren aan. Eigen CSS kan ook.</p>
+          <a class="project-link" href="https://github.com/codevictorini/Smartschool-Mod" target="_blank" rel="noreferrer">Bekijk op GitHub <span aria-hidden="true">↗</span></a>
+        </article>
 
-      <article class="project">
-        <img class="project-logo" src="assets/puntklik.png" alt="PuntKlik-logo" />
-        <div class="project-copy">
+        <article class="project-card">
+          <div class="project-top"><img src="assets/puntklik.png" alt="PuntKlik-logo" /><span>03</span></div>
           <p class="project-type">Browserextensie</p>
           <h3>PuntKlik</h3>
-          <p>Een project van mij rond Smartschool-punten.</p>
-        </div>
-        <a class="project-link" href="https://chromewebstore.google.com/search/PuntKlik" target="_blank" rel="noreferrer">Zoek in Chrome Web Store <span aria-hidden="true">↗</span></a>
-      </article>
+          <p class="project-description">Een project van mij rond Smartschool-punten.</p>
+          <a class="project-link" href="https://chromewebstore.google.com/search/PuntKlik" target="_blank" rel="noreferrer">Zoek in Chrome Web Store <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
     </section>
 
     <section class="about" id="over" aria-labelledby="about-title">
       <h2 id="about-title">Over</h2>
-      <p>Ik ben Victorini. Ik maak kleine tools en extensies, meestal voor Smartschool. Op deze site zet ik mijn projecten bij elkaar.</p>
+      <p>Ik bouw vooral browserextensies voor Smartschool. Als ik aan iets nieuws werk, zet ik het hier erbij.</p>
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Meer zien?</h2>
-      <p>Mijn code en updates staan op GitHub.</p>
-      <a class="plain-link" href="https://github.com/codevictorini" target="_blank" rel="noreferrer">GitHub-profiel <span aria-hidden="true">↗</span></a>
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-title">Meer van mijn werk</h2>
+      </div>
+      <a class="button button-outline" href="https://github.com/codevictorini" target="_blank" rel="noreferrer">GitHub-profiel <span aria-hidden="true">↗</span></a>
     </section>
   </main>
 
   <footer class="site-footer">
     <img src="assets/victorinis-work.png" alt="Victorini’s Work" />
-    <a href="#top">Terug naar boven ↑</a>
+    <span>Victorini</span>
   </footer>
 </body>
 </html>
