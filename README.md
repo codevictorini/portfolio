@@ -9,4 +9,4 @@ Persoonlijke portfolio-site met een overzicht van Smartschool Mod, PuntKlik en Y
 3. Kies bij de bron `Deploy from a branch` en selecteer `main` met de map `/ (root)`.
 4. Sla op. GitHub toont daar de link zodra de website klaarstaat.
 
-De site gebruikt gewone HTML, CSS en JavaScript; er is geen buildstap nodig.
+De site bestaat uit gewone HTML en CSS; er is geen buildstap nodig.
