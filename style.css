@@ -65,20 +65,20 @@ nav a:hover,
 
 nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
 
-nav .discord-button { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid #777; color: var(--white); text-decoration: none; }
-nav .discord-button svg { width: 20px; height: 20px; }
-nav .discord-button img { display: block; width: 22px; height: 22px; filter: invert(1); }
+nav .discord-button { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid #aaa; padding: 0 15px; color: var(--white); text-decoration: none; font-weight: 600; }
+nav .discord-button img { display: block; width: 20px; height: 16px; filter: invert(1); }
 nav .discord-button:hover { background: var(--white); color: var(--black); }
+nav .discord-button:hover img { filter: none; }
 
 .hero {
-  min-height: 510px;
-  padding: 72px 0 86px;
+  min-height: min(680px, calc(100vh - 95px));
+  padding: 86px 0 100px;
   display: flex;
   align-items: center;
   border-bottom: 1px solid var(--line);
 }
 
-.hero-copy { max-width: 780px; }
+.hero-copy { max-width: 900px; }
 
 .eyebrow,
 .project-type {
@@ -93,9 +93,11 @@ h1, h2, h3, p { margin-top: 0; }
 
 h1 {
   margin-bottom: 20px;
-  font: 400 clamp(48px, 6vw, 74px)/1.04 Georgia, "Times New Roman", serif;
+  font: 400 clamp(60px, 9vw, 112px)/.98 Georgia, "Times New Roman", serif;
   letter-spacing: -.045em;
 }
+
+h1 span { color: #999; }
 
 .hero-text {
   max-width: 470px;
@@ -270,7 +272,7 @@ h1 {
   .brand img { width: 150px; }
   nav { gap: 14px; }
   nav a { font-size: 12px; }
-  .hero { min-height: 0; grid-template-columns: 1fr; gap: 36px; padding: 72px 0 70px; }
+  .hero { min-height: min(620px, calc(100svh - 78px)); grid-template-columns: 1fr; gap: 36px; padding: 60px 0 70px; }
   h1 { font-size: clamp(43px, 12vw, 64px); }
   .hero-mark { min-height: 160px; }
   .projects { padding: 64px 0; }
