@@ -25,6 +25,11 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 
 ::selection { background: #777; color: #fff; }
 
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1); }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.project-card:nth-child(2) { transition-delay: .08s; }
+.project-card:nth-child(3) { transition-delay: .16s; }
+
 .site-header,
 main,
 .site-footer {
@@ -284,4 +289,5 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
 }
