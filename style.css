@@ -66,12 +66,12 @@ nav .discord-button:hover { background: var(--white); color: var(--black); }
 .hero {
   min-height: 510px;
   padding: 72px 0 86px;
-  display: grid;
-  grid-template-columns: 1.05fr .95fr;
+  display: flex;
   align-items: center;
-  gap: 70px;
   border-bottom: 1px solid var(--line);
 }
+
+.hero-copy { max-width: 780px; }
 
 .eyebrow,
 .project-type {
