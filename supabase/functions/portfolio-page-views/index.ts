@@ -1,0 +1,66 @@
+const allowedOrigin = "https://codevictorini.github.io";
+
+function jsonResponse(origin: string, status: number, body: Record<string, string | number>): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      "Access-Control-Allow-Origin": origin,
+      "Access-Control-Allow-Methods": "GET, OPTIONS",
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+      "Vary": "Origin",
+    },
+  });
+}
+
+Deno.serve(async (request: Request): Promise<Response> => {
+  const origin = request.headers.get("origin");
+  if (origin !== allowedOrigin) return new Response("Forbidden", { status: 403 });
+
+  if (request.method === "OPTIONS") {
+    return new Response(null, {
+      status: 204,
+      headers: {
+        "Access-Control-Allow-Origin": origin,
+        "Access-Control-Allow-Methods": "GET, OPTIONS",
+        "Vary": "Origin",
+      },
+    });
+  }
+  if (request.method !== "GET") return jsonResponse(origin, 405, { error: "Method not allowed." });
+
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const secretKeys = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}");
+  const apiKey = secretKeys.default || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!supabaseUrl || !apiKey) {
+    console.error("Portfolio-teller mist serverconfiguratie.");
+    return jsonResponse(origin, 503, { error: "Counter unavailable." });
+  }
+
+  try {
+    const response = await fetch(`${supabaseUrl.replace(/\/+$/, "")}/rest/v1/rpc/increment_portfolio_page_views`, {
+      method: "POST",
+      headers: {
+        apikey: apiKey,
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: "{}",
+    });
+    if (!response.ok) {
+      console.error("Portfolio-teller database-aanvraag faalde.", response.status);
+      return jsonResponse(origin, 503, { error: "Counter unavailable." });
+    }
+
+    const totalViews = Number(await response.json());
+    if (!Number.isSafeInteger(totalViews) || totalViews < 1) {
+      console.error("Portfolio-teller gaf een ongeldige tellerstand terug.");
+      return jsonResponse(origin, 503, { error: "Counter unavailable." });
+    }
+
+    return jsonResponse(origin, 200, { totalViews });
+  } catch {
+    console.error("Portfolio-teller kon de database niet bereiken.");
+    return jsonResponse(origin, 503, { error: "Counter unavailable." });
+  }
+});
