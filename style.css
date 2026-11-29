@@ -251,6 +251,7 @@ h1 span { color: #999; }
 .button-outline { border: 0; }
 
 .about,
+.social,
 .contact {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
@@ -260,6 +261,7 @@ h1 span { color: #999; }
 }
 
 .about h2,
+.social h2,
 .contact h2 { font-size: 24px; }
 
 .about p {
@@ -274,7 +276,8 @@ h1 span { color: #999; }
 .contact .eyebrow { margin-bottom: 7px; }
 
 .contact .button { justify-self: start; }
-.contact-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.social-links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.social-links .button { justify-self: start; }
 .contact-content { display: grid; gap: 24px; }
 .portfolio-contact-form { max-width: 620px; display: grid; gap: 9px; }
 .portfolio-contact-form label { color: #d4d4d4; font-size: 13px; }
@@ -328,7 +331,7 @@ h1 span { color: #999; }
   .project-card, .project-card:last-child { grid-column: auto; min-height: 0; padding: 21px; }
   .project-top { margin-bottom: 20px; }
   .project-description { margin-bottom: 22px; }
-  .about, .contact { grid-template-columns: 1fr; gap: 12px; padding: 27px 0; }
+  .about, .social, .contact { grid-template-columns: 1fr; gap: 12px; padding: 27px 0; }
   .contact-content { gap: 20px; }
   .contact .button { margin-top: 5px; }
   .site-footer { min-height: 78px; }
