@@ -306,11 +306,15 @@ h1 span { color: #999; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 24px;
   border-top: 1px solid var(--line);
 }
 
+.site-footer-left { display: grid; justify-items: start; gap: 5px; }
 .site-footer img { display: block; width: 142px; height: auto; }
+.site-footer .page-view-count { display: inline-flex; align-items: center; gap: 6px; color: #999; font-size: 12px; line-height: 1; }
+.page-view-count svg { width: 15px; height: 15px; }
 
 .site-footer a,
 .site-footer span { color: #999; font-size: 12px; text-decoration: none; }

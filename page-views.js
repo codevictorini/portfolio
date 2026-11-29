@@ -16,10 +16,15 @@
         throw new Error("Ongeldige tellerstand.");
       }
       if (display) {
-        display.textContent = `${new Intl.NumberFormat("nl-BE").format(result.totalViews)} bezoeken`;
+        const formatted = new Intl.NumberFormat("nl-BE").format(result.totalViews);
+        display.textContent = formatted;
+        display.parentElement?.setAttribute("aria-label", `${formatted} websitebezoeken`);
       }
     })
     .catch(() => {
-      if (display) display.textContent = "Websitebezoeken";
+      if (display) {
+        display.textContent = "—";
+        display.parentElement?.setAttribute("aria-label", "Websitebezoeken niet beschikbaar");
+      }
     });
 })();
