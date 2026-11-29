@@ -257,22 +257,6 @@ h1 span { color: #999; }
 .project-link span { color: var(--black); }
 .project-link:hover { background: #cfcfcf; }
 
-.usage-count {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 28px;
-  padding: 25px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.usage-count h2 { margin: 0; font: 400 clamp(21px, 3vw, 30px)/1.25 Georgia, "Times New Roman", serif; }
-.usage-count-total { font-variant-numeric: tabular-nums; }
-.usage-count-meta { color: #aaa; font-size: 12px; line-height: 1.6; }
-.usage-count-meta p { margin: 0; }
-#extension-stats-detail { margin-top: 5px; color: #777; }
-
 .button-outline { border: 0; }
 
 .about,
@@ -356,7 +340,6 @@ h1 span { color: #999; }
   .project-card, .project-card:last-child { grid-column: auto; min-height: 0; padding: 21px; }
   .project-top { margin-bottom: 20px; }
   .project-description { margin-bottom: 22px; }
-  .usage-count { grid-template-columns: 1fr; gap: 9px; padding: 21px 0; }
   .about, .social, .contact { grid-template-columns: 1fr; gap: 12px; padding: 27px 0; }
   .contact-content { gap: 20px; }
   .contact .button { margin-top: 5px; }
