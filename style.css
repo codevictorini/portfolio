@@ -54,7 +54,7 @@ main,
   height: auto;
 }
 
-nav { display: flex; gap: 30px; }
+nav { display: flex; gap: 10px; }
 
 nav a {
   min-height: 44px;
@@ -301,7 +301,7 @@ h1 span { color: #999; }
   .site-header, main, .site-footer { width: calc(100% - 36px); }
   .site-header { min-height: 78px; gap: 16px; }
   .brand img { width: 150px; }
-  nav { gap: 8px; }
+  nav { gap: 6px; }
   nav a, nav .discord-button { padding-inline: 9px; font-size: 12px; }
   .hero { min-height: 0; grid-template-columns: 1fr; gap: 28px; padding: 58px 0 60px; }
   .hero-profile { min-height: 340px; }
