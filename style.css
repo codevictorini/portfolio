@@ -17,9 +17,11 @@ body {
   background: var(--black);
   color: var(--white);
   font: 16px/1.6 Arial, Helvetica, sans-serif;
+  cursor: url("assets/cursor-normal.cur"), auto;
 }
 
 a { color: inherit; }
+a, button { cursor: url("assets/cursor-link.cur"), pointer; }
 
 a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 
