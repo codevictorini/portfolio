@@ -221,14 +221,25 @@ h1 span { color: #999; }
 }
 
 .project-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
   margin-top: auto;
-  color: #e0e0e0;
-  font-size: 12px;
+  padding: 0 14px;
+  background: var(--white);
+  color: var(--black);
+  font-size: 13px;
+  font-weight: 600;
   text-decoration: none;
+  transition: background-color .16s ease, color .16s ease;
 }
 
-.project-link span { margin-left: 5px; color: #a7a7a7; }
-.project-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.project-link span { color: var(--black); }
+.project-link:hover { background: #cfcfcf; }
+
+.button-outline { border: 0; }
 
 .about,
 .contact {
