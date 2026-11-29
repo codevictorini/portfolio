@@ -275,6 +275,19 @@ h1 span { color: #999; }
 
 .contact .button { justify-self: start; }
 .contact-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.contact-content { display: grid; gap: 24px; }
+.portfolio-contact-form { max-width: 620px; display: grid; gap: 9px; }
+.portfolio-contact-form label { color: #d4d4d4; font-size: 13px; }
+.portfolio-contact-form input,
+.portfolio-contact-form textarea { width: 100%; border: 1px solid #424242; border-radius: 0; padding: 12px; background: #111; color: var(--white); font: inherit; }
+.portfolio-contact-form textarea { resize: vertical; min-height: 120px; }
+.portfolio-contact-form input:focus,
+.portfolio-contact-form textarea:focus { outline: 2px solid #a7a7a7; outline-offset: 2px; }
+.portfolio-contact-form button { justify-self: start; border: 0; cursor: pointer; }
+.portfolio-contact-form button:disabled { opacity: .6; cursor: wait; }
+.contact-note, .contact-status { margin: 0; color: var(--grey); font-size: 12px; }
+.contact-note a { color: var(--white); }
+.contact-honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .site-footer {
   min-height: 90px;
@@ -316,6 +329,7 @@ h1 span { color: #999; }
   .project-top { margin-bottom: 20px; }
   .project-description { margin-bottom: 22px; }
   .about, .contact { grid-template-columns: 1fr; gap: 12px; padding: 27px 0; }
+  .contact-content { gap: 20px; }
   .contact .button { margin-top: 5px; }
   .site-footer { min-height: 78px; }
   .site-footer img { width: 126px; }
