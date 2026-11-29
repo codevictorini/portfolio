@@ -313,8 +313,25 @@ h1 span { color: #999; }
 
 .site-footer-left { display: grid; justify-items: start; gap: 5px; }
 .site-footer img { display: block; width: 142px; height: auto; }
-.site-footer .page-view-count { display: inline-flex; align-items: center; gap: 6px; color: #999; font-size: 12px; line-height: 1; }
-.page-view-count svg { width: 15px; height: 15px; }
+.page-view-float {
+  position: fixed;
+  z-index: 1000;
+  left: 18px;
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 11px;
+  border: 1px solid #343434;
+  background: rgb(15 15 15 / 94%);
+  color: #aaa;
+  box-shadow: 0 5px 22px #0008;
+  font-size: 12px;
+  line-height: 1;
+  backdrop-filter: blur(8px);
+}
+.page-view-float svg { width: 17px; height: 17px; flex: 0 0 auto; }
 
 .site-footer a,
 .site-footer span { color: #999; font-size: 12px; text-decoration: none; }
@@ -349,6 +366,7 @@ h1 span { color: #999; }
   .contact .button { margin-top: 5px; }
   .site-footer { min-height: 78px; }
   .site-footer img { width: 126px; }
+  .page-view-float { left: 12px; bottom: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
