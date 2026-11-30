@@ -103,7 +103,8 @@ Deno.serve(async (request: Request): Promise<Response> => {
     }));
 
     const result: Record<string, { users: number; updatedAt: string }> = {};
-    for (const slug of Object.keys(extensions)) {
+    // PuntKlik staat niet in de Web Store; die teller wordt door extension-installed opgehoogd.
+    for (const slug of [...Object.keys(extensions), "puntklik"]) {
       const row = cached.get(slug);
       if (row) result[slug] = { users: Number(row.users), updatedAt: row.updated_at };
     }
