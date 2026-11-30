@@ -71,11 +71,20 @@ Deno.serve(async (request: Request): Promise<Response> => {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               embeds: [{
-                author: { name: "Victorini’s Work" },
-                title: `Nieuw websitebezoek #${totalViews}`,
-                description: `De portfolio is nu **${totalViews}** keer bezocht.`,
-                color: 0x080808,
-                footer: { text: "Websitebezoeker · Victorini’s Work" },
+                author: {
+                  name: "VICTORINI’S WORK  /  SITEACTIVITEIT",
+                  url: "https://codevictorini.github.io/portfolio/",
+                  icon_url: "https://codevictorini.github.io/portfolio/assets/favicon.png",
+                },
+                title: "Nieuw websitebezoek",
+                description: `## Bezoek #${new Intl.NumberFormat("nl-BE").format(totalViews)}\nEr is een nieuwe paginaweergave geregistreerd.`,
+                color: 0x171717,
+                fields: [
+                  { name: "Totaal", value: `**${new Intl.NumberFormat("nl-BE").format(totalViews)}** bezoeken`, inline: true },
+                  { name: "Type", value: "Portfolio", inline: true },
+                ],
+                thumbnail: { url: "https://codevictorini.github.io/portfolio/assets/favicon.png" },
+                footer: { text: "Victorini’s Work · Elke paginalading telt mee" },
                 timestamp: new Date().toISOString(),
               }],
               allowed_mentions: { parse: [] },
