@@ -32,6 +32,7 @@ Deno.serve(async (request: Request): Promise<Response> => {
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const secretKeys = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}");
   const apiKey = secretKeys.default || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  const discordWebhookUrl = Deno.env.get("DISCORD_WEBHOOK_URL");
   if (!supabaseUrl || !apiKey) {
     console.error("Portfolio-teller mist serverconfiguratie.");
     return jsonResponse(origin, 503, { error: "Counter unavailable." });
@@ -56,6 +57,39 @@ Deno.serve(async (request: Request): Promise<Response> => {
     if (!Number.isSafeInteger(totalViews) || totalViews < 1) {
       console.error("Portfolio-teller gaf een ongeldige tellerstand terug.");
       return jsonResponse(origin, 503, { error: "Counter unavailable." });
+    }
+
+    if (discordWebhookUrl) {
+      try {
+        const webhook = new URL(discordWebhookUrl);
+        if (webhook.protocol !== "https:" || webhook.hostname !== "discord.com" || !webhook.pathname.startsWith("/api/webhooks/")) {
+          console.error("De Discord-webhook voor de bezoekersteller is ongeldig ingesteld.");
+        } else {
+          const discordResponse = await fetch(discordWebhookUrl, {
+            method: "POST",
+            redirect: "error",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              embeds: [{
+                author: { name: "Victorini’s Work" },
+                title: `Nieuw websitebezoek #${totalViews}`,
+                description: `De portfolio is nu **${totalViews}** keer bezocht.`,
+                color: 0x080808,
+                footer: { text: "Websitebezoeker · Victorini’s Work" },
+                timestamp: new Date().toISOString(),
+              }],
+              allowed_mentions: { parse: [] },
+            }),
+          });
+          if (!discordResponse.ok) {
+            console.error("Discord heeft de bezoekmelding niet aanvaard.", discordResponse.status);
+          }
+        }
+      } catch {
+        console.error("Versturen van de bezoekmelding naar Discord is mislukt.");
+      }
+    } else {
+      console.error("De Discord-webhook voor de bezoekersteller ontbreekt.");
     }
 
     return jsonResponse(origin, 200, { totalViews });
