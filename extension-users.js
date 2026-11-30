@@ -4,7 +4,7 @@
   const targets = document.querySelectorAll("[data-extension-users]");
   if (!targets.length) return;
 
-  fetch("https://bigrgdwgzlvjmafgodhe.supabase.co/functions/v1/extension-users", { method: "GET" })
+  fetch("https://bigrgdwgzlvjmafgodhe.supabase.co/functions/v1/smooth-worker", { method: "GET" })
     .then((response) => {
       if (!response.ok) throw new Error("Gebruikersaantallen niet beschikbaar.");
       return response.json();
