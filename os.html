@@ -27,7 +27,22 @@
     <section class="os-intro reveal" aria-labelledby="os-title">
       <p class="eyebrow">Linux / Mijn setup</p>
       <h1 id="os-title">Mijn OS<span>.</span></h1>
-      <p>Ik ben begonnen met Zorin OS en gebruik nu Arch Linux. Ik probeer graag verschillende desktopomgevingen uit; dit is de setup waar ik momenteel mee werk.</p>
+      <p>Ik ben begonnen met Zorin OS en gebruik nu Arch Linux. Ik probeer graag verschillende desktopomgevingen uit; dit is de setup waar ik momenteel mee werk, met uitleg over wat ik gebruik en hoe alles in elkaar zit.</p>
+    </section>
+
+    <section class="os-stack reveal" aria-labelledby="os-stack-title">
+      <div>
+        <p class="eyebrow">Overzicht</p>
+        <h2 id="os-stack-title">Mijn setup in één oogopslag</h2>
+      </div>
+      <dl class="os-specs">
+        <div><dt>Distributie</dt><dd>Arch Linux</dd></div>
+        <div><dt>Desktopshell</dt><dd>Dux Shell</dd></div>
+        <div><dt>Hoofdomgeving</dt><dd>Niri</dd></div>
+        <div><dt>Alternatief</dt><dd>Hyprland</dd></div>
+        <div><dt>Grafische basis</dt><dd>Wayland</dd></div>
+        <div><dt>Begonnen met</dt><dd>Zorin OS</dd></div>
+      </dl>
     </section>
 
     <section class="os-current reveal" aria-labelledby="current-setup-title">
@@ -37,22 +52,39 @@
       </div>
       <div class="os-current-copy">
         <article class="os-detail">
+          <span class="os-tag">Distributie</span>
           <strong>Arch Linux</strong>
-          <p>De Linux-distributie die ik momenteel gebruik.</p>
+          <p>De Linux-distributie die ik momenteel gebruik. Arch is een rolling release: je installeert één keer en blijft updaten, zonder grote versiesprongen. Pakketten beheer je met pacman en de AUR geeft toegang tot extra software van de community.</p>
         </article>
         <article class="os-detail">
+          <span class="os-tag">Desktopshell</span>
           <strong>Dux Shell</strong>
-          <p>Een onderdeel van mijn huidige desktopsetup.</p>
+          <p>Een complete desktopshell voor Wayland, gebouwd met Quickshell en Go. Ze draait onder compositors zoals Niri en Hyprland en vormt het zichtbare deel van mijn desktop.</p>
         </article>
         <article class="os-detail">
+          <span class="os-tag">Compositor</span>
           <strong>Niri</strong>
-          <p>De omgeving waar ik meestal op werk.</p>
+          <p>De omgeving waar ik meestal op werk. Niri is een Wayland-compositor met scrollende tiling: je vensters staan naast elkaar op een strook die je zijwaarts doorschuift.</p>
         </article>
         <article class="os-detail">
+          <span class="os-tag">Compositor</span>
           <strong>Hyprland</strong>
-          <p>Soms wissel ik naar Hyprland om daarmee te werken.</p>
+          <p>Soms wissel ik naar Hyprland om daarmee te werken. Dat is een dynamische tiling-compositor voor Wayland, met veel opties om uiterlijk en gedrag aan te passen.</p>
         </article>
       </div>
+    </section>
+
+    <section class="os-layers reveal" aria-labelledby="os-layers-title">
+      <div>
+        <p class="eyebrow">Opbouw</p>
+        <h2 id="os-layers-title">Hoe het samenwerkt</h2>
+      </div>
+      <ol class="os-layer-list">
+        <li><span>01</span><div><strong>Arch Linux</strong><p>Het systeem eronder: kernel, pakketten en updates.</p></div></li>
+        <li><span>02</span><div><strong>Wayland</strong><p>Het moderne grafische protocol waar Niri en Hyprland op draaien.</p></div></li>
+        <li><span>03</span><div><strong>Niri of Hyprland</strong><p>De compositor die vensters plaatst, verplaatst en in beeld brengt.</p></div></li>
+        <li><span>04</span><div><strong>Dux Shell</strong><p>De laag bovenop met onder meer de balk en de overige onderdelen van de desktop.</p></div></li>
+      </ol>
     </section>
 
     <section class="os-journey reveal" aria-labelledby="os-journey-title">
@@ -60,9 +92,19 @@
         <p class="eyebrow">Daarvoor</p>
         <h2 id="os-journey-title">Hoe het begon</h2>
       </div>
-      <div class="os-journey-entry">
-        <span>Start</span>
-        <p>Mijn eerste Linux-ervaring was met Zorin OS.</p>
+      <div>
+        <div class="os-journey-entry">
+          <span>Start</span>
+          <p>Mijn eerste Linux-ervaring was met Zorin OS. Dat is een beginnersvriendelijke distributie die er vertrouwd uitziet en makkelijk te gebruiken is.</p>
+        </div>
+        <div class="os-journey-entry">
+          <span>Daarna</span>
+          <p>Ik begon andere desktopomgevingen uit te proberen en ging op zoek naar een setup die beter bij me past.</p>
+        </div>
+        <div class="os-journey-entry">
+          <span>Nu</span>
+          <p>Arch Linux met Dux Shell op Niri, en soms Hyprland. Ik blijf uitproberen, dus deze pagina kan nog veranderen.</p>
+        </div>
       </div>
     </section>
   </main>
