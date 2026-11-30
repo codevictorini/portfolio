@@ -350,6 +350,19 @@ h1 span { color: #999; }
 .os-detail { min-height: 135px; padding: 19px; border: 1px solid #292929; background: var(--panel); }
 .os-detail strong { display: block; margin-bottom: 8px; font: 400 21px/1.25 Georgia, "Times New Roman", serif; }
 .os-detail p { margin: 0; color: #aaa; font-size: 13px; }
+.os-stack, .os-layers { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; padding: 38px 0; border-bottom: 1px solid var(--line); }
+.os-stack h2, .os-layers h2 { margin: 0; font: 400 28px/1.2 Georgia, "Times New Roman", serif; }
+.os-specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.os-specs div { padding: 16px 18px; border: 1px solid #292929; background: var(--panel); }
+.os-specs dt { margin-bottom: 6px; color: #777; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.os-specs dd { margin: 0; font: 400 19px/1.25 Georgia, "Times New Roman", serif; }
+.os-tag { display: block; margin-bottom: 10px; color: #777; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.os-layer-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.os-layer-list li { display: flex; align-items: baseline; gap: 18px; padding: 16px 0; border-bottom: 1px solid #242424; }
+.os-layer-list li:last-child { border-bottom: 0; }
+.os-layer-list li > span { min-width: 30px; color: #777; font-size: 11px; letter-spacing: .08em; }
+.os-layer-list strong { display: block; margin-bottom: 4px; font: 400 18px/1.25 Georgia, "Times New Roman", serif; }
+.os-layer-list p { margin: 0; color: #aaa; font-size: 13px; }
 .os-journey { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; padding-top: 38px; }
 .os-journey-entry { display: flex; align-items: baseline; gap: 18px; padding: 18px 0; border-bottom: 1px solid #242424; }
 .os-journey-entry:last-child { border-bottom: 0; }
@@ -390,6 +403,8 @@ h1 span { color: #999; }
   .os-page { padding: 52px 0 64px; }
   .os-intro { padding-bottom: 34px; }
   .os-intro > p:last-child { font-size: 14px; }
+  .os-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .os-stack, .os-layers { grid-template-columns: 1fr; gap: 17px; padding-block: 28px; }
   .os-current, .os-journey { grid-template-columns: 1fr; gap: 17px; padding-block: 28px; }
   .os-current-copy { grid-template-columns: 1fr; }
   .os-detail { min-height: 0; }
