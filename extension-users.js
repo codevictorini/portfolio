@@ -1,8 +1,9 @@
 "use strict";
 
 (() => {
-  const targets = document.querySelectorAll("[data-extension-users]");
-  if (!targets.length) return;
+  const box = document.querySelector("#user-total");
+  const number = document.querySelector("#user-total-number");
+  if (!box || !number) return;
 
   fetch("https://bigrgdwgzlvjmafgodhe.supabase.co/functions/v1/smooth-worker", { method: "GET" })
     .then((response) => {
@@ -10,12 +11,11 @@
       return response.json();
     })
     .then((result) => {
-      targets.forEach((target) => {
-        const entry = result.extensions?.[target.dataset.extensionUsers];
-        if (!entry || !Number.isSafeInteger(entry.users) || entry.users < 0) return;
-        target.textContent = `${new Intl.NumberFormat("nl-BE").format(entry.users)} gebruikers`;
-        target.hidden = false;
-      });
+      const counts = Object.values(result.extensions || {}).map((entry) => entry.users);
+      if (!counts.length || !counts.every((count) => Number.isSafeInteger(count) && count >= 0)) return;
+      const total = counts.reduce((sum, count) => sum + count, 0);
+      number.textContent = new Intl.NumberFormat("nl-BE").format(total);
+      box.hidden = false;
     })
     .catch(() => {});
 })();
