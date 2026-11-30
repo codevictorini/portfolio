@@ -17,28 +17,6 @@ function jsonResponse(status: number, body: Record<string, unknown>, origin?: st
   return new Response(JSON.stringify(body), { status, headers });
 }
 
-// Telt alleen PuntKlik-installaties (PuntKlik staat niet in de Web Store).
-async function countPuntKlikInstall(): Promise<void> {
-  const supabaseUrl = Deno.env.get("SUPABASE_URL")?.replace(/\/+$/, "");
-  const secretKeys = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}");
-  const apiKey = secretKeys.default || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  if (!supabaseUrl || !apiKey) {
-    console.error("PuntKlik-teller mist serverconfiguratie.");
-    return;
-  }
-  try {
-    const response = await fetch(`${supabaseUrl}/rest/v1/rpc/increment_puntklik_installs`, {
-      method: "POST",
-      headers: { apikey: apiKey, Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: "{}",
-      signal: AbortSignal.timeout(5000),
-    });
-    if (!response.ok) console.error("PuntKlik-teller kon niet ophogen.", response.status);
-  } catch {
-    console.error("PuntKlik-teller kon de database niet bereiken.");
-  }
-}
-
 Deno.serve(async (request: Request) => {
   const origin = request.headers.get("Origin") || "";
 
@@ -90,8 +68,6 @@ Deno.serve(async (request: Request) => {
   ) {
     return jsonResponse(400, { error: "Invalid install details." }, origin);
   }
-
-  if (extension === "PuntKlik") await countPuntKlikInstall();
 
   const webhookUrl = Deno.env.get("DISCORD_INSTALL_WEBHOOK_URL") || "";
   let parsedWebhook: URL;

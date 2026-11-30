@@ -5,6 +5,7 @@ const cacheMs = 6 * 60 * 60 * 1000;
 const extensions: Record<string, string> = {
   yalsify: "https://chromewebstore.google.com/detail/smartschool-yalsify/milkjfkemfcabnobbbobmimndgbfgmcp?hl=en",
   "smartschool-mod": "https://chromewebstore.google.com/detail/smartschool-mod/ljckdkmlkanjmldpecjahangpfnpaldh?hl=en",
+  puntklik: "https://chromewebstore.google.com/detail/gidgeobfhgfbofcidaaolchabbibcbbj?hl=en",
 };
 
 type Row = { slug: string; users: number; updated_at: string };
@@ -103,8 +104,7 @@ Deno.serve(async (request: Request): Promise<Response> => {
     }));
 
     const result: Record<string, { users: number; updatedAt: string }> = {};
-    // PuntKlik staat niet in de Web Store; die teller wordt door extension-installed opgehoogd.
-    for (const slug of [...Object.keys(extensions), "puntklik"]) {
+    for (const slug of Object.keys(extensions)) {
       const row = cached.get(slug);
       if (row) result[slug] = { users: Number(row.users), updatedAt: row.updated_at };
     }
