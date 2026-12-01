@@ -32,7 +32,7 @@ Deno.serve(async (request: Request): Promise<Response> => {
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const secretKeys = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}");
   const apiKey = secretKeys.default || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  const discordWebhookUrl = Deno.env.get("DISCORD_WEBHOOK_URL");
+  const discordWebhookUrl = Deno.env.get("DISCORD_VIEWS_WEBHOOK_URL");
   if (!supabaseUrl || !apiKey) {
     console.error("Portfolio-teller mist serverconfiguratie.");
     return jsonResponse(origin, 503, { error: "Counter unavailable." });
