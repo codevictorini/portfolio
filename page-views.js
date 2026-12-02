@@ -2,6 +2,20 @@
 
 (() => {
   const display = document.querySelector("#portfolio-page-views");
+  const t = (key, vars) => window.siteI18n.t(key, vars);
+  let total = null;
+
+  function render() {
+    if (!display) return;
+    if (total === null) {
+      display.textContent = "—";
+      display.parentElement?.setAttribute("aria-label", t("d.visits_na"));
+      return;
+    }
+    const formatted = new Intl.NumberFormat(window.siteI18n.locale).format(total);
+    display.textContent = formatted;
+    display.parentElement?.setAttribute("aria-label", t("d.visits", { n: formatted }));
+  }
 
   fetch("https://bigrgdwgzlvjmafgodhe.supabase.co/functions/v1/portfolio-page-views", {
     method: "GET",
@@ -15,16 +29,15 @@
       if (!Number.isSafeInteger(result.totalViews) || result.totalViews < 0) {
         throw new Error("Invalid counter value.");
       }
-      if (display) {
-        const formatted = new Intl.NumberFormat("en").format(result.totalViews);
-        display.textContent = formatted;
-        display.parentElement?.setAttribute("aria-label", `${formatted} website visits`);
-      }
+      total = result.totalViews;
+      render();
     })
     .catch(() => {
-      if (display) {
-        display.textContent = "—";
-        display.parentElement?.setAttribute("aria-label", "Website visits unavailable");
-      }
+      total = null;
+      render();
     });
+
+  window.addEventListener("langchange", () => {
+    if (total !== null) render();
+  });
 })();

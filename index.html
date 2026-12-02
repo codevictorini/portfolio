@@ -7,41 +7,42 @@
   <meta name="description" content="Portfolio of Victorini: browser extensions such as Yalsify, Smartschool Mod, PuntKlik and Samurai Ad Blocker." />
   <title>Victorini’s Work</title>
   <link rel="icon" href="assets/favicon.png" type="image/png" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=10" />
+  <script src="i18n.js" defer></script>
   <script src="script.js" defer></script>
   <script src="page-views.js" defer></script>
   <script src="supabase-config.js" defer></script>
   <script src="contact.js" defer></script>
   <script src="extension-users.js" defer></script>
 </head>
-<body>
+<body data-page="index">
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="Victorini’s Work, back to top">
+    <a class="brand" href="#top" aria-label="Victorini’s Work, back to top" data-i18n-aria-label="a.brandtop">
       <img src="assets/victorinis-work.png" alt="Victorini’s Work" />
     </a>
-    <nav aria-label="Main navigation">
-      <a href="#projecten">Projects</a>
-      <a href="os.html">My OS</a>
-      <a href="werk.html">Work</a>
-      <a href="#over">About</a>
+    <nav aria-label="Main navigation" data-i18n-aria-label="a.mainnav">
+      <a href="#projecten" data-i18n="nav.projects">Projects</a>
+      <a href="os.html" data-i18n="nav.os">My OS</a>
+      <a href="werk.html" data-i18n="nav.work">Work</a>
+      <a href="#over" data-i18n="nav.about">About</a>
       <a href="#contact">Contact</a>
       <a class="discord-button" href="https://discord.gg/gSKS727WHa" target="_blank" rel="noreferrer"><img src="assets/discord.svg" alt="" /> <span>Discord</span></a>
-    </nav>
+    <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria-label="a.lang"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="nl" aria-pressed="false">NL</button></div></nav>
   </header>
 
   <main id="top">
     <section class="hero" aria-labelledby="intro-title">
       <div class="hero-copy reveal">
         <p class="eyebrow">Portfolio <span>/</span> Victorini</p>
-        <h1 id="intro-title">Hey, I’m<br /><span>Victorini.</span></h1>
-        <p class="hero-text">I make browser extensions and love building things with code.</p>
-        <a class="button" href="#projecten">View my projects <span aria-hidden="true">↓</span></a>
+        <h1 id="intro-title"><bdi data-i18n="hero.hey">Hey, I’m</bdi><br /><span>Victorini.</span></h1>
+        <p class="hero-text" data-i18n="hero.text">I make browser extensions and love building things with code.</p>
+        <a class="button" href="#projecten"><bdi data-i18n="hero.cta">View my projects</bdi> <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="hero-profile" aria-label="A few things about me">
-        <div class="profile-gif"><img src="assets/killua.gif" alt="Killua in a black-and-white animation" /></div>
-        <span class="speech-bubble bubble-age">14 years old</span>
-        <span class="speech-bubble bubble-place">Flemish Ardennes</span>
-        <span class="speech-bubble bubble-lang">Dutch</span>
+      <div class="hero-profile" aria-label="A few things about me" data-i18n-aria-label="a.about">
+        <div class="profile-gif"><img src="assets/killua.gif" alt="Killua in a black-and-white animation" data-i18n-alt="a.killua" /></div>
+        <span class="speech-bubble bubble-age" data-i18n="bubble.age">14 years old</span>
+        <span class="speech-bubble bubble-place" data-i18n="bubble.place">Flemish Ardennes</span>
+        <span class="speech-bubble bubble-lang" data-i18n="bubble.lang">Dutch</span>
         <span class="speech-bubble bubble-js">JavaScript</span>
         <span class="speech-bubble bubble-html">HTML</span>
       </div>
@@ -50,93 +51,93 @@
     <section class="projects reveal" id="projecten" aria-labelledby="projects-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">My work</p>
-          <h2 id="projects-title">Projects</h2>
+          <p class="eyebrow" data-i18n="proj.eyebrow">My work</p>
+          <h2 id="projects-title" data-i18n="nav.projects">Projects</h2>
         </div>
-        <p>Browser extensions and other projects.</p>
+        <p data-i18n="proj.intro">Browser extensions and other projects.</p>
       </div>
 
       <div class="project-grid">
         <article class="project-card reveal">
-          <div class="project-top"><img src="assets/yalsify.png" alt="Yalsify logo" width="34" height="34" /><span>01</span></div>
-          <p class="project-type">Browser extension</p>
+          <div class="project-top"><img src="assets/yalsify.png" alt="Yalsify logo" data-i18n-alt="a.yalsify" width="34" height="34" /><span>01</span></div>
+          <p class="project-type" data-i18n="proj.type">Browser extension</p>
           <h3>Yalsify</h3>
-          <p class="project-description">Grade overview, timer, notes and mini-games in one Smartschool extension.</p>
+          <p class="project-description" data-i18n="proj.yalsify">Grade overview, timer, notes and mini-games in one Smartschool extension.</p>
           <a class="project-link" href="https://chromewebstore.google.com/detail/smartschool-yalsify/milkjfkemfcabnobbbobmimndgbfgmcp" target="_blank" rel="noreferrer">Chrome Web Store <span aria-hidden="true">↗</span></a>
         </article>
 
         <article class="project-card reveal">
-          <div class="project-top"><img src="assets/smartschool-mod.png" alt="Smartschool Mod logo" width="34" height="34" /><span>02</span></div>
-          <p class="project-type">Browser extension</p>
+          <div class="project-top"><img src="assets/smartschool-mod.png" alt="Smartschool Mod logo" data-i18n-alt="a.mod" width="34" height="34" /><span>02</span></div>
+          <p class="project-type" data-i18n="proj.type">Browser extension</p>
           <h3>Smartschool Mod</h3>
-          <p class="project-description">Change your display name, profile picture, page title and colors. Custom CSS is supported too.</p>
+          <p class="project-description" data-i18n="proj.mod">Change your display name, profile picture, page title and colors. Custom CSS is supported too.</p>
           <div class="project-actions">
-            <a class="project-link" href="https://codevictorini.github.io/Smartschool-Mod/" target="_blank" rel="noreferrer">Project website <span aria-hidden="true">↗</span></a>
+            <a class="project-link" href="https://codevictorini.github.io/Smartschool-Mod/" target="_blank" rel="noreferrer"><bdi data-i18n="proj.site">Project website</bdi> <span aria-hidden="true">↗</span></a>
             <a class="project-link" href="https://chromewebstore.google.com/detail/smartschool-mod/ljckdkmlkanjmldpecjahangpfnpaldh" target="_blank" rel="noreferrer">Chrome Web Store <span aria-hidden="true">↗</span></a>
           </div>
         </article>
 
         <article class="project-card reveal">
-          <div class="project-top"><img src="assets/puntklik.png" alt="PuntKlik logo" width="34" height="34" /><span>03</span></div>
-          <p class="project-type">Browser extension</p>
+          <div class="project-top"><img src="assets/puntklik.png" alt="PuntKlik logo" data-i18n-alt="a.puntklik" width="34" height="34" /><span>03</span></div>
+          <p class="project-type" data-i18n="proj.type">Browser extension</p>
           <h3>PuntKlik</h3>
-          <p class="project-description">A project of mine around Smartschool grades.</p>
-          <a class="project-link" href="https://codevictorini.github.io/Smartschool-puntenklikker/" target="_blank" rel="noreferrer">Project website <span aria-hidden="true">↗</span></a>
+          <p class="project-description" data-i18n="proj.puntklik">A project of mine around Smartschool grades.</p>
+          <a class="project-link" href="https://codevictorini.github.io/Smartschool-puntenklikker/" target="_blank" rel="noreferrer"><bdi data-i18n="proj.site">Project website</bdi> <span aria-hidden="true">↗</span></a>
         </article>
 
         <article class="project-card project-card-wide reveal">
           <div class="project-top">
-            <svg class="project-icon" viewBox="0 0 34 34" fill="none" role="img" aria-label="Samurai Ad Blocker icon"><rect x="0.5" y="0.5" width="33" height="33" rx="10.5" fill="#151515" stroke="#333"/><circle cx="17" cy="17" r="8" stroke="#f5f3ef" stroke-width="1.6"/><path d="M9 25 25 9" stroke="#f5f3ef" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <svg class="project-icon" viewBox="0 0 34 34" fill="none" role="img" aria-label="Samurai Ad Blocker icon" data-i18n-aria-label="a.mod2" data-i18n-aria-label="a.samurai"><rect x="0.5" y="0.5" width="33" height="33" rx="10.5" fill="#151515" stroke="#333"/><circle cx="17" cy="17" r="8" stroke="#f5f3ef" stroke-width="1.6"/><path d="M9 25 25 9" stroke="#f5f3ef" stroke-width="1.8" stroke-linecap="round"/></svg>
             <span>04</span>
           </div>
-          <p class="project-type">Browser extension</p>
+          <p class="project-type" data-i18n="proj.type">Browser extension</p>
           <h3>Samurai Ad Blocker</h3>
-          <p class="project-description">A free, open-source ad blocker for Chrome, Edge and Brave. Removes ads, pop-ups and trackers, skips YouTube ads and works without an account.</p>
+          <p class="project-description" data-i18n="proj.samurai">A free, open-source ad blocker for Chrome, Edge and Brave. Removes ads, pop-ups and trackers, skips YouTube ads and works without an account.</p>
           <div class="project-actions">
-            <a class="project-link" href="https://codevictorini.github.io/Samurai-ad-blocker/" target="_blank" rel="noreferrer">Project website <span aria-hidden="true">↗</span></a>
+            <a class="project-link" href="https://codevictorini.github.io/Samurai-ad-blocker/" target="_blank" rel="noreferrer"><bdi data-i18n="proj.site">Project website</bdi> <span aria-hidden="true">↗</span></a>
             <a class="project-link" href="https://github.com/codevictorini/Samurai-ad-blocker" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>
 
       <div class="user-total" id="user-total" hidden>
-        <p>Already <strong id="user-total-number">0</strong> people use my extensions.</p>
+        <p><bdi data-i18n="d.users_total_pre">Already </bdi><strong id="user-total-number">0</strong><bdi data-i18n="d.users_total_post"> people use my extensions.</bdi></p>
       </div>
     </section>
 
     <section class="about reveal" id="over" aria-labelledby="about-title">
-      <h2 id="about-title">About</h2>
-      <p>I mainly build browser extensions for Smartschool. When I work on something new, I’ll add it here.</p>
+      <h2 id="about-title" data-i18n="nav.about">About</h2>
+      <p data-i18n="about.text">I mainly build browser extensions for Smartschool. When I work on something new, I’ll add it here.</p>
     </section>
 
     <section class="social reveal" aria-labelledby="social-title">
       <div>
         <p class="eyebrow">Links</p>
-        <h2 id="social-title">Find me online</h2>
+        <h2 id="social-title" data-i18n="social.title">Find me online</h2>
       </div>
       <div class="social-links">
-        <a class="button button-outline social-icon-link" href="https://www.roblox.com/users/7848462313/profile" target="_blank" rel="noopener noreferrer" aria-label="Roblox profile" title="Roblox"><img src="assets/roblox.svg" alt="" /></a>
-        <a class="button button-outline social-icon-link" href="https://github.com/codevictorini" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub"><img src="assets/github.svg" alt="" /></a>
-        <a class="button button-outline social-icon-link" href="https://discord.com/users/1538153941320339557" target="_blank" rel="noopener noreferrer" aria-label="Discord profile" title="Discord"><img src="assets/discord.svg" alt="" /></a>
+        <a class="button button-outline social-icon-link" href="https://www.roblox.com/users/7848462313/profile" target="_blank" rel="noopener noreferrer" aria-label="Roblox profile" data-i18n-aria-label="a.roblox" title="Roblox"><img src="assets/roblox.svg" alt="" /></a>
+        <a class="button button-outline social-icon-link" href="https://github.com/codevictorini" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" data-i18n-aria-label="a.github" title="GitHub"><img src="assets/github.svg" alt="" /></a>
+        <a class="button button-outline social-icon-link" href="https://discord.com/users/1538153941320339557" target="_blank" rel="noopener noreferrer" aria-label="Discord profile" data-i18n-aria-label="a.discord" title="Discord"><img src="assets/discord.svg" alt="" /></a>
       </div>
     </section>
 
     <section class="contact reveal" id="contact" aria-labelledby="contact-title">
       <div>
         <p class="eyebrow">Contact</p>
-        <h2 id="contact-title">Send a message</h2>
+        <h2 id="contact-title" data-i18n="contact.title">Send a message</h2>
       </div>
       <div class="contact-content">
         <form class="portfolio-contact-form" id="contact-form">
-          <label for="contact-name">Name or nickname</label>
+          <label for="contact-name" data-i18n="contact.name">Name or nickname</label>
           <input id="contact-name" name="name" type="text" minlength="2" maxlength="80" autocomplete="nickname" required />
-          <label for="contact-discord">Discord username <span>(optional)</span></label>
-          <input id="contact-discord" name="discordUsername" type="text" maxlength="80" autocomplete="off" placeholder="for example victorini" />
-          <label for="contact-message">Message</label>
+          <label for="contact-discord"><bdi data-i18n="contact.discord">Discord username</bdi> <span data-i18n="contact.optional">(optional)</span></label>
+          <input id="contact-discord" name="discordUsername" type="text" maxlength="80" autocomplete="off" placeholder="for example victorini" data-i18n-placeholder="a.placeholder" />
+          <label for="contact-message" data-i18n="contact.message">Message</label>
           <textarea id="contact-message" name="message" rows="5" minlength="5" maxlength="1500" required></textarea>
           <div class="contact-honeypot" aria-hidden="true"><label for="contact-company">Company</label><input id="contact-company" name="company" type="text" tabindex="-1" autocomplete="off" /></div>
-          <button class="button" type="submit">Send message <span aria-hidden="true">↗</span></button>
-          <p class="contact-note">Your name/nickname, message and optionally your Discord username are sent to the owner via Supabase. <a href="privacy.html">Read the privacy policy</a>. Don’t put passwords or school details in your message.</p>
+          <button class="button" type="submit"><bdi data-i18n="contact.send">Send message</bdi> <span aria-hidden="true">↗</span></button>
+          <p class="contact-note" data-i18n="contact.note">Your name/nickname, message and optionally your Discord username are sent to the owner via Supabase. <a href="privacy.html">Read the privacy policy</a>. Don’t put passwords or school details in your message.</p>
           <p id="contact-status" class="contact-status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -147,10 +148,10 @@
     <div class="site-footer-left">
       <img src="assets/victorinis-work.png" alt="Victorini’s Work" />
     </div>
-    <span>Victorini · <a href="privacy.html">Privacy</a> · Cursor by <a href="https://www.rw-designer.com/cursor-set/oxy-neon-white" target="_blank" rel="noreferrer">Riddler</a></span>
+    <span>Victorini · <a href="privacy.html">Privacy</a> · <bdi data-i18n="footer.cursor">Cursor by</bdi> <a href="https://www.rw-designer.com/cursor-set/oxy-neon-white" target="_blank" rel="noreferrer">Riddler</a></span>
   </footer>
 
-  <aside class="page-view-float" aria-label="Loading website visit count" title="Website visits">
+  <aside class="page-view-float" aria-label="Loading website visit count" data-i18n-aria-label="a.visitsload" title="Website visits" data-i18n-title="a.visitstitle">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg>
     <span id="portfolio-page-views" aria-live="polite">…</span>
   </aside>

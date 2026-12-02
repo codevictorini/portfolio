@@ -7,36 +7,37 @@
   <meta name="description" content="What Victorini contributes to: Smartschool Stats, Yals and Pinecone." />
   <title>What I contribute to | Victorini’s Work</title>
   <link rel="icon" href="assets/favicon.png" type="image/png" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=10" />
+  <script src="i18n.js" defer></script>
   <script src="script.js" defer></script>
   <script src="page-views.js" defer></script>
 </head>
-<body>
+<body data-page="work">
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Victorini’s Work, go to the home page"><img src="assets/victorinis-work.png" alt="Victorini’s Work" /></a>
-    <nav aria-label="Main navigation">
-      <a href="index.html#projecten">Projects</a>
-      <a href="os.html">My OS</a>
-      <a href="werk.html" aria-current="page">Work</a>
-      <a href="index.html#over">About</a>
+    <a class="brand" href="index.html" aria-label="Victorini’s Work, go to the home page" data-i18n-aria-label="a.brandhome"><img src="assets/victorinis-work.png" alt="Victorini’s Work" /></a>
+    <nav aria-label="Main navigation" data-i18n-aria-label="a.mainnav">
+      <a href="index.html#projecten" data-i18n="nav.projects">Projects</a>
+      <a href="os.html" data-i18n="nav.os">My OS</a>
+      <a href="werk.html" aria-current="page" data-i18n="nav.work">Work</a>
+      <a href="index.html#over" data-i18n="nav.about">About</a>
       <a href="index.html#contact">Contact</a>
       <a class="discord-button" href="https://discord.gg/gSKS727WHa" target="_blank" rel="noopener noreferrer"><img src="assets/discord.svg" alt="" /> <span>Discord</span></a>
-    </nav>
+    <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria-label="a.lang"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="nl" aria-pressed="false">NL</button></div></nav>
   </header>
 
   <main class="work-page">
     <section class="os-intro reveal" aria-labelledby="work-title">
-      <p class="eyebrow">Teams / My roles</p>
-      <h1 id="work-title">What I contribute to<span>.</span></h1>
-      <p>Besides my own projects, I also contribute to other projects. Here they are, with my role.</p>
+      <p class="eyebrow" data-i18n="work.eyebrow">Teams / My roles</p>
+      <h1 id="work-title"><bdi data-i18n="work.title">What I contribute to</bdi><span>.</span></h1>
+      <p data-i18n="work.intro">Besides my own projects, I also contribute to other projects. Here they are, with my role.</p>
     </section>
 
-    <section class="work-list reveal" aria-label="Projects I contribute to">
+    <section class="work-list reveal" aria-label="Projects I contribute to" data-i18n-aria-label="a.workproj">
       <article class="work-card">
         <span class="work-index">01</span>
         <p class="work-role">Moderator</p>
         <h2>Smartschool Stats</h2>
-        <p>I’m a moderator here.</p>
+        <p data-i18n="work.mod">I’m a moderator here.</p>
         <div class="project-actions">
           <a class="project-link" href="https://smartschoolstats.be/" target="_blank" rel="noopener noreferrer">Website <span aria-hidden="true">↗</span></a>
           <a class="project-link" href="https://discord.gg/3nJZ9dyHSF" target="_blank" rel="noopener noreferrer">Discord <span aria-hidden="true">↗</span></a>
@@ -46,7 +47,7 @@
         <span class="work-index">02</span>
         <p class="work-role">Developer</p>
         <h2>Yals</h2>
-        <p>I work here as a developer.</p>
+        <p data-i18n="work.dev">I work here as a developer.</p>
         <div class="project-actions">
           <a class="project-link" href="https://yals.netlify.app" target="_blank" rel="noopener noreferrer">Website <span aria-hidden="true">↗</span></a>
           <a class="project-link" href="https://discord.gg/CV6BARYKQt" target="_blank" rel="noopener noreferrer">Discord <span aria-hidden="true">↗</span></a>
@@ -56,7 +57,7 @@
         <span class="work-index">03</span>
         <p class="work-role">Quality Assurance</p>
         <h2>Pinecone</h2>
-        <p>I do Quality Assurance here, so testing and checking.</p>
+        <p data-i18n="work.qa">I do Quality Assurance here, so testing and checking.</p>
         <div class="project-actions">
           <a class="project-link" href="https://discord.gg/dTqR22SjMy" target="_blank" rel="noopener noreferrer">Discord <span aria-hidden="true">↗</span></a>
         </div>
@@ -66,10 +67,10 @@
 
   <footer class="site-footer">
     <div class="site-footer-left"><img src="assets/victorinis-work.png" alt="Victorini’s Work" /></div>
-    <span><a href="index.html">Back to portfolio</a> · <a href="privacy.html">Privacy</a></span>
+    <span><a href="index.html" data-i18n="footer.back">Back to portfolio</a> · <a href="privacy.html">Privacy</a></span>
   </footer>
 
-  <aside class="page-view-float" aria-label="Loading website visit count" title="Website visits">
+  <aside class="page-view-float" aria-label="Loading website visit count" data-i18n-aria-label="a.visitsload" title="Website visits" data-i18n-title="a.visitstitle">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg>
     <span id="portfolio-page-views" aria-live="polite">…</span>
   </aside>

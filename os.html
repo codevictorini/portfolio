@@ -7,104 +7,105 @@
   <meta name="description" content="Victorini’s Linux setup: Arch Linux, Dux Shell, Niri and sometimes Hyprland. Started with Zorin OS." />
   <title>My OS | Victorini’s Work</title>
   <link rel="icon" href="assets/favicon.png" type="image/png" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=10" />
+  <script src="i18n.js" defer></script>
   <script src="script.js" defer></script>
   <script src="page-views.js" defer></script>
 </head>
-<body>
+<body data-page="os">
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Victorini’s Work, go to the home page"><img src="assets/victorinis-work.png" alt="Victorini’s Work" /></a>
-    <nav aria-label="Main navigation">
-      <a href="index.html#projecten">Projects</a>
-      <a href="os.html" aria-current="page">My OS</a>
-      <a href="werk.html">Work</a>
-      <a href="index.html#over">About</a>
+    <a class="brand" href="index.html" aria-label="Victorini’s Work, go to the home page" data-i18n-aria-label="a.brandhome"><img src="assets/victorinis-work.png" alt="Victorini’s Work" /></a>
+    <nav aria-label="Main navigation" data-i18n-aria-label="a.mainnav">
+      <a href="index.html#projecten" data-i18n="nav.projects">Projects</a>
+      <a href="os.html" aria-current="page" data-i18n="nav.os">My OS</a>
+      <a href="werk.html" data-i18n="nav.work">Work</a>
+      <a href="index.html#over" data-i18n="nav.about">About</a>
       <a href="index.html#contact">Contact</a>
       <a class="discord-button" href="https://discord.gg/gSKS727WHa" target="_blank" rel="noopener noreferrer"><img src="assets/discord.svg" alt="" /> <span>Discord</span></a>
-    </nav>
+    <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria-label="a.lang"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="nl" aria-pressed="false">NL</button></div></nav>
   </header>
 
   <main class="os-page">
     <section class="os-intro reveal" aria-labelledby="os-title">
-      <p class="eyebrow">Linux / My setup</p>
-      <h1 id="os-title">My OS<span>.</span></h1>
-      <p>I started with Zorin OS and now use Arch Linux. I like trying out different desktop environments; this is the setup I’m currently working with, with an explanation of what I use and how it all fits together.</p>
+      <p class="eyebrow" data-i18n="os.eyebrow">Linux / My setup</p>
+      <h1 id="os-title"><bdi data-i18n="os.title">My OS</bdi><span>.</span></h1>
+      <p data-i18n="os.intro">I started with Zorin OS and now use Arch Linux. I like trying out different desktop environments; this is the setup I’m currently working with, with an explanation of what I use and how it all fits together.</p>
     </section>
 
     <section class="os-stack reveal" aria-labelledby="os-stack-title">
       <div>
-        <p class="eyebrow">Overview</p>
-        <h2 id="os-stack-title">My setup at a glance</h2>
+        <p class="eyebrow" data-i18n="os.overview">Overview</p>
+        <h2 id="os-stack-title" data-i18n="os.glance">My setup at a glance</h2>
       </div>
       <dl class="os-specs">
-        <div><dt>Distribution</dt><dd>Arch Linux</dd></div>
-        <div><dt>Desktop shell</dt><dd>Dux Shell</dd></div>
-        <div><dt>Main environment</dt><dd>Niri</dd></div>
-        <div><dt>Alternative</dt><dd>Hyprland</dd></div>
-        <div><dt>Graphics stack</dt><dd>Wayland</dd></div>
-        <div><dt>Started with</dt><dd>Zorin OS</dd></div>
+        <div><dt data-i18n="os.dt.dist">Distribution</dt><dd>Arch Linux</dd></div>
+        <div><dt data-i18n="os.dt.shell">Desktop shell</dt><dd>Dux Shell</dd></div>
+        <div><dt data-i18n="os.dt.main">Main environment</dt><dd>Niri</dd></div>
+        <div><dt data-i18n="os.dt.alt">Alternative</dt><dd>Hyprland</dd></div>
+        <div><dt data-i18n="os.dt.gfx">Graphics stack</dt><dd>Wayland</dd></div>
+        <div><dt data-i18n="os.dt.start">Started with</dt><dd>Zorin OS</dd></div>
       </dl>
     </section>
 
     <section class="os-current reveal" aria-labelledby="current-setup-title">
       <div>
-        <p class="eyebrow">Now</p>
-        <h2 id="current-setup-title">What I use</h2>
+        <p class="eyebrow" data-i18n="os.now">Now</p>
+        <h2 id="current-setup-title" data-i18n="os.use">What I use</h2>
       </div>
       <div class="os-current-copy">
         <article class="os-detail">
-          <span class="os-tag">Distribution</span>
+          <span class="os-tag" data-i18n="os.dt.dist">Distribution</span>
           <strong>Arch Linux</strong>
-          <p>The Linux distribution I currently use. Arch is a rolling release: you install once and keep updating, without big version jumps. You manage packages with pacman and the AUR gives access to extra community software.</p>
+          <p data-i18n="os.arch">The Linux distribution I currently use. Arch is a rolling release: you install once and keep updating, without big version jumps. You manage packages with pacman and the AUR gives access to extra community software.</p>
         </article>
         <article class="os-detail">
-          <span class="os-tag">Desktop shell</span>
+          <span class="os-tag" data-i18n="os.dt.shell">Desktop shell</span>
           <strong>Dux Shell</strong>
-          <p>A complete desktop shell for Wayland, built with Quickshell and Go. It runs under compositors such as Niri and Hyprland and forms the visible part of my desktop.</p>
+          <p data-i18n="os.dux">A complete desktop shell for Wayland, built with Quickshell and Go. It runs under compositors such as Niri and Hyprland and forms the visible part of my desktop.</p>
         </article>
         <article class="os-detail">
-          <span class="os-tag">Compositor</span>
+          <span class="os-tag" data-i18n="os.tag.comp">Compositor</span>
           <strong>Niri</strong>
-          <p>The environment I mostly work in. Niri is a Wayland compositor with scrolling tiling: your windows sit side by side on a strip that you scroll sideways.</p>
+          <p data-i18n="os.niri">The environment I mostly work in. Niri is a Wayland compositor with scrolling tiling: your windows sit side by side on a strip that you scroll sideways.</p>
         </article>
         <article class="os-detail">
-          <span class="os-tag">Compositor</span>
+          <span class="os-tag" data-i18n="os.tag.comp">Compositor</span>
           <strong>Hyprland</strong>
-          <p>Sometimes I switch to Hyprland to work in. It’s a dynamic tiling compositor for Wayland, with lots of options to customize its look and behavior.</p>
+          <p data-i18n="os.hypr">Sometimes I switch to Hyprland to work in. It’s a dynamic tiling compositor for Wayland, with lots of options to customize its look and behavior.</p>
         </article>
       </div>
     </section>
 
     <section class="os-layers reveal" aria-labelledby="os-layers-title">
       <div>
-        <p class="eyebrow">Structure</p>
-        <h2 id="os-layers-title">How it fits together</h2>
+        <p class="eyebrow" data-i18n="os.structure">Structure</p>
+        <h2 id="os-layers-title" data-i18n="os.fits">How it fits together</h2>
       </div>
       <ol class="os-layer-list">
-        <li><span>01</span><div><strong>Arch Linux</strong><p>The system underneath: kernel, packages and updates.</p></div></li>
-        <li><span>02</span><div><strong>Wayland</strong><p>The modern graphics protocol that Niri and Hyprland run on.</p></div></li>
-        <li><span>03</span><div><strong>Niri or Hyprland</strong><p>The compositor that places, moves and displays windows.</p></div></li>
-        <li><span>04</span><div><strong>Dux Shell</strong><p>The layer on top with, among other things, the bar and the other parts of the desktop.</p></div></li>
+        <li><span>01</span><div><strong>Arch Linux</strong><p data-i18n="os.l1">The system underneath: kernel, packages and updates.</p></div></li>
+        <li><span>02</span><div><strong>Wayland</strong><p data-i18n="os.l2">The modern graphics protocol that Niri and Hyprland run on.</p></div></li>
+        <li><span>03</span><div><strong data-i18n="os.l3t">Niri or Hyprland</strong><p data-i18n="os.l3">The compositor that places, moves and displays windows.</p></div></li>
+        <li><span>04</span><div><strong>Dux Shell</strong><p data-i18n="os.l4">The layer on top with, among other things, the bar and the other parts of the desktop.</p></div></li>
       </ol>
     </section>
 
     <section class="os-journey reveal" aria-labelledby="os-journey-title">
       <div>
-        <p class="eyebrow">Before that</p>
-        <h2 id="os-journey-title">How it started</h2>
+        <p class="eyebrow" data-i18n="os.before">Before that</p>
+        <h2 id="os-journey-title" data-i18n="os.started">How it started</h2>
       </div>
       <div>
         <div class="os-journey-entry">
           <span>Start</span>
-          <p>My first Linux experience was with Zorin OS. It’s a beginner-friendly distribution that looks familiar and is easy to use.</p>
+          <p data-i18n="os.j1">My first Linux experience was with Zorin OS. It’s a beginner-friendly distribution that looks familiar and is easy to use.</p>
         </div>
         <div class="os-journey-entry">
-          <span>Then</span>
-          <p>I started trying other desktop environments and went looking for a setup that suits me better.</p>
+          <span data-i18n="os.then">Then</span>
+          <p data-i18n="os.j2">I started trying other desktop environments and went looking for a setup that suits me better.</p>
         </div>
         <div class="os-journey-entry">
-          <span>Now</span>
-          <p>Arch Linux with Dux Shell on Niri, and sometimes Hyprland. I keep experimenting, so this page may still change.</p>
+          <span data-i18n="os.now">Now</span>
+          <p data-i18n="os.j3">Arch Linux with Dux Shell on Niri, and sometimes Hyprland. I keep experimenting, so this page may still change.</p>
         </div>
       </div>
     </section>
@@ -112,10 +113,10 @@
 
   <footer class="site-footer">
     <div class="site-footer-left"><img src="assets/victorinis-work.png" alt="Victorini’s Work" /></div>
-    <span><a href="index.html">Back to portfolio</a> · <a href="privacy.html">Privacy</a></span>
+    <span><a href="index.html" data-i18n="footer.back">Back to portfolio</a> · <a href="privacy.html">Privacy</a></span>
   </footer>
 
-  <aside class="page-view-float" aria-label="Loading website visit count" title="Website visits">
+  <aside class="page-view-float" aria-label="Loading website visit count" data-i18n-aria-label="a.visitsload" title="Website visits" data-i18n-title="a.visitstitle">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg>
     <span id="portfolio-page-views" aria-live="polite">…</span>
   </aside>

@@ -14,20 +14,30 @@
   };
   const source = names[extension];
 
+  const t = (key, vars) => window.siteI18n.t(key, vars);
+
   if (!form || !status || !button) return;
+
+  function renderHeading() {
+    if (!source) {
+      title.textContent = t("d.fb_unknown_title");
+      intro.textContent = t("d.fb_unknown_intro");
+      return;
+    }
+    document.title = t("d.fb_title", { name: source });
+    intro.textContent = t("d.fb_intro", { name: source });
+  }
+
+  renderHeading();
+  window.addEventListener("langchange", renderHeading);
   if (!source) {
-    title.textContent = "Feedback about an extension";
-    intro.textContent = "We couldn’t tell which extension this is about. You can go back to the portfolio.";
     form.hidden = true;
     return;
   }
 
-  document.title = `Feedback about ${source} | Victorini’s Work`;
-  intro.textContent = `Would you like to tell me why you’re removing ${source}? Your answer helps me see what can be improved.`;
-
   if (!config?.url || !config?.publishableKey) {
     button.disabled = true;
-    status.textContent = "Feedback is temporarily unavailable.";
+    status.textContent = t("d.fb_unavailable");
     return;
   }
 
@@ -42,7 +52,7 @@
     const message = `Verwijderfeedback\nReden: ${reason}${details ? `\n\nExtra uitleg: ${details}` : ""}`;
 
     button.disabled = true;
-    status.textContent = "Sending feedback…";
+    status.textContent = t("d.fb_sending");
 
     try {
       const response = await fetch(`${config.url}/functions/v1/contact-owner`, {
@@ -58,11 +68,11 @@
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "Sending failed.");
       form.reset();
-      status.textContent = "Thank you, your feedback has been sent.";
+      status.textContent = t("d.fb_sent");
     } catch (error) {
       status.textContent = error.message === "Probeer het over een minuut opnieuw."
-        ? "You just sent feedback. Please try again in a minute."
-        : "Sending failed. Please try again later.";
+        ? t("d.fb_ratelimit")
+        : t("d.failed");
     } finally {
       button.disabled = false;
     }

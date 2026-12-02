@@ -3,11 +3,12 @@
   const status = document.querySelector("#contact-status");
   const submitButton = form?.querySelector('button[type="submit"]');
   const config = window.PortfolioSupabase;
+  const t = (key) => window.siteI18n.t(key);
 
   if (!form || !status || !submitButton) return;
   if (!config?.url || !config?.publishableKey) {
     submitButton.disabled = true;
-    status.textContent = "Contact is temporarily unavailable.";
+    status.textContent = t("d.contact_unavailable");
     return;
   }
 
@@ -25,7 +26,7 @@
     };
 
     submitButton.disabled = true;
-    status.textContent = "Sending message…";
+    status.textContent = t("d.sending");
 
     try {
       const response = await fetch(`${config.url}/functions/v1/contact-owner`, {
@@ -39,16 +40,16 @@
       });
 
       if (response.status === 429) {
-        status.textContent = "You just sent a message. Please try again later.";
+        status.textContent = t("d.ratelimit");
         return;
       }
       if (!response.ok) throw new Error(`Contact function responded with status ${response.status}.`);
 
       form.reset();
-      status.textContent = "Thank you! Your message has been sent.";
+      status.textContent = t("d.sent");
     } catch (error) {
       console.error("The contact message could not be sent.", error);
-      status.textContent = "Sending failed. Please try again later.";
+      status.textContent = t("d.failed");
     } finally {
       submitButton.disabled = false;
     }
