@@ -11,6 +11,7 @@
   const names = {
     "smartschool-mod": "Smartschool Mod",
     puntklik: "PuntKlik",
+    samurai: "Samurai Ad Blocker",
   };
   const source = names[extension];
 

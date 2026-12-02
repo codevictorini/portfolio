@@ -583,8 +583,8 @@
     "nl": "Feedback | Victorini’s Work"
    },
    "desc": {
-    "en": "Voluntarily share why you are removing Smartschool Mod or PuntKlik.",
-    "nl": "Deel vrijwillig waarom je Smartschool Mod of PuntKlik verwijdert."
+    "en": "Voluntarily share why you are removing Smartschool Mod, PuntKlik or Samurai Ad Blocker.",
+    "nl": "Deel vrijwillig waarom je Smartschool Mod, PuntKlik of Samurai Ad Blocker verwijdert."
    }
   }
  }
@@ -592,6 +592,11 @@
   const STORE = "portfolio-lang";
 
   function detect() {
+    // A ?lang=en or ?lang=nl in the address wins (used by links from the extensions).
+    try {
+      const asked = new URLSearchParams(window.location.search).get("lang");
+      if (asked === "en" || asked === "nl") return asked;
+    } catch { /* geen adresbalk */ }
     try {
       const saved = localStorage.getItem(STORE);
       if (saved === "en" || saved === "nl") return saved;
