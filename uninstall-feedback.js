@@ -16,18 +16,18 @@
 
   if (!form || !status || !button) return;
   if (!source) {
-    title.textContent = "Feedback over een extensie";
-    intro.textContent = "We konden niet zien over welke extensie het gaat. Je kunt terug naar de portfolio.";
+    title.textContent = "Feedback about an extension";
+    intro.textContent = "We couldn’t tell which extension this is about. You can go back to the portfolio.";
     form.hidden = true;
     return;
   }
 
-  document.title = `Feedback over ${source} | Victorini’s Work`;
-  intro.textContent = `Wil je vertellen waarom je ${source} verwijdert? Je antwoord helpt om te zien wat beter kan.`;
+  document.title = `Feedback about ${source} | Victorini’s Work`;
+  intro.textContent = `Would you like to tell me why you’re removing ${source}? Your answer helps me see what can be improved.`;
 
   if (!config?.url || !config?.publishableKey) {
     button.disabled = true;
-    status.textContent = "Feedback is tijdelijk niet beschikbaar.";
+    status.textContent = "Feedback is temporarily unavailable.";
     return;
   }
 
@@ -42,7 +42,7 @@
     const message = `Verwijderfeedback\nReden: ${reason}${details ? `\n\nExtra uitleg: ${details}` : ""}`;
 
     button.disabled = true;
-    status.textContent = "Feedback wordt verstuurd…";
+    status.textContent = "Sending feedback…";
 
     try {
       const response = await fetch(`${config.url}/functions/v1/contact-owner`, {
@@ -56,13 +56,13 @@
       });
 
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || "Versturen is niet gelukt.");
+      if (!response.ok) throw new Error(result.error || "Sending failed.");
       form.reset();
-      status.textContent = "Bedankt, je feedback is verstuurd.";
+      status.textContent = "Thank you, your feedback has been sent.";
     } catch (error) {
       status.textContent = error.message === "Probeer het over een minuut opnieuw."
-        ? "Je hebt net al feedback verstuurd. Probeer het over een minuut opnieuw."
-        : "Versturen is niet gelukt. Probeer het later opnieuw.";
+        ? "You just sent feedback. Please try again in a minute."
+        : "Sending failed. Please try again later.";
     } finally {
       button.disabled = false;
     }

@@ -1,24 +1,24 @@
 <!doctype html>
-<html lang="nl">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#080808" />
-  <meta name="description" content="De Linux-setup van Victorini: Arch Linux, Dux Shell, Niri en soms Hyprland. Begonnen met Zorin OS." />
-  <title>Mijn OS | Victorini’s Work</title>
+  <meta name="description" content="Victorini’s Linux setup: Arch Linux, Dux Shell, Niri and sometimes Hyprland. Started with Zorin OS." />
+  <title>My OS | Victorini’s Work</title>
   <link rel="icon" href="assets/favicon.png" type="image/png" />
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=8" />
   <script src="script.js" defer></script>
   <script src="page-views.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Victorini’s Work, naar de startpagina"><img src="assets/victorinis-work.png" alt="Victorini’s Work" /></a>
-    <nav aria-label="Hoofdnavigatie">
-      <a href="index.html#projecten">Projecten</a>
-      <a href="os.html" aria-current="page">Mijn OS</a>
-      <a href="werk.html">Werk</a>
-      <a href="index.html#over">Over</a>
+    <a class="brand" href="index.html" aria-label="Victorini’s Work, go to the home page"><img src="assets/victorinis-work.png" alt="Victorini’s Work" /></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#projecten">Projects</a>
+      <a href="os.html" aria-current="page">My OS</a>
+      <a href="werk.html">Work</a>
+      <a href="index.html#over">About</a>
       <a href="index.html#contact">Contact</a>
       <a class="discord-button" href="https://discord.gg/gSKS727WHa" target="_blank" rel="noopener noreferrer"><img src="assets/discord.svg" alt="" /> <span>Discord</span></a>
     </nav>
@@ -26,85 +26,85 @@
 
   <main class="os-page">
     <section class="os-intro reveal" aria-labelledby="os-title">
-      <p class="eyebrow">Linux / Mijn setup</p>
-      <h1 id="os-title">Mijn OS<span>.</span></h1>
-      <p>Ik ben begonnen met Zorin OS en gebruik nu Arch Linux. Ik probeer graag verschillende desktopomgevingen uit; dit is de setup waar ik momenteel mee werk, met uitleg over wat ik gebruik en hoe alles in elkaar zit.</p>
+      <p class="eyebrow">Linux / My setup</p>
+      <h1 id="os-title">My OS<span>.</span></h1>
+      <p>I started with Zorin OS and now use Arch Linux. I like trying out different desktop environments; this is the setup I’m currently working with, with an explanation of what I use and how it all fits together.</p>
     </section>
 
     <section class="os-stack reveal" aria-labelledby="os-stack-title">
       <div>
-        <p class="eyebrow">Overzicht</p>
-        <h2 id="os-stack-title">Mijn setup in één oogopslag</h2>
+        <p class="eyebrow">Overview</p>
+        <h2 id="os-stack-title">My setup at a glance</h2>
       </div>
       <dl class="os-specs">
-        <div><dt>Distributie</dt><dd>Arch Linux</dd></div>
-        <div><dt>Desktopshell</dt><dd>Dux Shell</dd></div>
-        <div><dt>Hoofdomgeving</dt><dd>Niri</dd></div>
-        <div><dt>Alternatief</dt><dd>Hyprland</dd></div>
-        <div><dt>Grafische basis</dt><dd>Wayland</dd></div>
-        <div><dt>Begonnen met</dt><dd>Zorin OS</dd></div>
+        <div><dt>Distribution</dt><dd>Arch Linux</dd></div>
+        <div><dt>Desktop shell</dt><dd>Dux Shell</dd></div>
+        <div><dt>Main environment</dt><dd>Niri</dd></div>
+        <div><dt>Alternative</dt><dd>Hyprland</dd></div>
+        <div><dt>Graphics stack</dt><dd>Wayland</dd></div>
+        <div><dt>Started with</dt><dd>Zorin OS</dd></div>
       </dl>
     </section>
 
     <section class="os-current reveal" aria-labelledby="current-setup-title">
       <div>
-        <p class="eyebrow">Nu</p>
-        <h2 id="current-setup-title">Wat ik gebruik</h2>
+        <p class="eyebrow">Now</p>
+        <h2 id="current-setup-title">What I use</h2>
       </div>
       <div class="os-current-copy">
         <article class="os-detail">
-          <span class="os-tag">Distributie</span>
+          <span class="os-tag">Distribution</span>
           <strong>Arch Linux</strong>
-          <p>De Linux-distributie die ik momenteel gebruik. Arch is een rolling release: je installeert één keer en blijft updaten, zonder grote versiesprongen. Pakketten beheer je met pacman en de AUR geeft toegang tot extra software van de community.</p>
+          <p>The Linux distribution I currently use. Arch is a rolling release: you install once and keep updating, without big version jumps. You manage packages with pacman and the AUR gives access to extra community software.</p>
         </article>
         <article class="os-detail">
-          <span class="os-tag">Desktopshell</span>
+          <span class="os-tag">Desktop shell</span>
           <strong>Dux Shell</strong>
-          <p>Een complete desktopshell voor Wayland, gebouwd met Quickshell en Go. Ze draait onder compositors zoals Niri en Hyprland en vormt het zichtbare deel van mijn desktop.</p>
+          <p>A complete desktop shell for Wayland, built with Quickshell and Go. It runs under compositors such as Niri and Hyprland and forms the visible part of my desktop.</p>
         </article>
         <article class="os-detail">
           <span class="os-tag">Compositor</span>
           <strong>Niri</strong>
-          <p>De omgeving waar ik meestal op werk. Niri is een Wayland-compositor met scrollende tiling: je vensters staan naast elkaar op een strook die je zijwaarts doorschuift.</p>
+          <p>The environment I mostly work in. Niri is a Wayland compositor with scrolling tiling: your windows sit side by side on a strip that you scroll sideways.</p>
         </article>
         <article class="os-detail">
           <span class="os-tag">Compositor</span>
           <strong>Hyprland</strong>
-          <p>Soms wissel ik naar Hyprland om daarmee te werken. Dat is een dynamische tiling-compositor voor Wayland, met veel opties om uiterlijk en gedrag aan te passen.</p>
+          <p>Sometimes I switch to Hyprland to work in. It’s a dynamic tiling compositor for Wayland, with lots of options to customize its look and behavior.</p>
         </article>
       </div>
     </section>
 
     <section class="os-layers reveal" aria-labelledby="os-layers-title">
       <div>
-        <p class="eyebrow">Opbouw</p>
-        <h2 id="os-layers-title">Hoe het samenwerkt</h2>
+        <p class="eyebrow">Structure</p>
+        <h2 id="os-layers-title">How it fits together</h2>
       </div>
       <ol class="os-layer-list">
-        <li><span>01</span><div><strong>Arch Linux</strong><p>Het systeem eronder: kernel, pakketten en updates.</p></div></li>
-        <li><span>02</span><div><strong>Wayland</strong><p>Het moderne grafische protocol waar Niri en Hyprland op draaien.</p></div></li>
-        <li><span>03</span><div><strong>Niri of Hyprland</strong><p>De compositor die vensters plaatst, verplaatst en in beeld brengt.</p></div></li>
-        <li><span>04</span><div><strong>Dux Shell</strong><p>De laag bovenop met onder meer de balk en de overige onderdelen van de desktop.</p></div></li>
+        <li><span>01</span><div><strong>Arch Linux</strong><p>The system underneath: kernel, packages and updates.</p></div></li>
+        <li><span>02</span><div><strong>Wayland</strong><p>The modern graphics protocol that Niri and Hyprland run on.</p></div></li>
+        <li><span>03</span><div><strong>Niri or Hyprland</strong><p>The compositor that places, moves and displays windows.</p></div></li>
+        <li><span>04</span><div><strong>Dux Shell</strong><p>The layer on top with, among other things, the bar and the other parts of the desktop.</p></div></li>
       </ol>
     </section>
 
     <section class="os-journey reveal" aria-labelledby="os-journey-title">
       <div>
-        <p class="eyebrow">Daarvoor</p>
-        <h2 id="os-journey-title">Hoe het begon</h2>
+        <p class="eyebrow">Before that</p>
+        <h2 id="os-journey-title">How it started</h2>
       </div>
       <div>
         <div class="os-journey-entry">
           <span>Start</span>
-          <p>Mijn eerste Linux-ervaring was met Zorin OS. Dat is een beginnersvriendelijke distributie die er vertrouwd uitziet en makkelijk te gebruiken is.</p>
+          <p>My first Linux experience was with Zorin OS. It’s a beginner-friendly distribution that looks familiar and is easy to use.</p>
         </div>
         <div class="os-journey-entry">
-          <span>Daarna</span>
-          <p>Ik begon andere desktopomgevingen uit te proberen en ging op zoek naar een setup die beter bij me past.</p>
+          <span>Then</span>
+          <p>I started trying other desktop environments and went looking for a setup that suits me better.</p>
         </div>
         <div class="os-journey-entry">
-          <span>Nu</span>
-          <p>Arch Linux met Dux Shell op Niri, en soms Hyprland. Ik blijf uitproberen, dus deze pagina kan nog veranderen.</p>
+          <span>Now</span>
+          <p>Arch Linux with Dux Shell on Niri, and sometimes Hyprland. I keep experimenting, so this page may still change.</p>
         </div>
       </div>
     </section>
@@ -112,10 +112,10 @@
 
   <footer class="site-footer">
     <div class="site-footer-left"><img src="assets/victorinis-work.png" alt="Victorini’s Work" /></div>
-    <span><a href="index.html">Terug naar portfolio</a> · <a href="privacy.html">Privacy</a></span>
+    <span><a href="index.html">Back to portfolio</a> · <a href="privacy.html">Privacy</a></span>
   </footer>
 
-  <aside class="page-view-float" aria-label="Aantal websitebezoeken wordt geladen" title="Websitebezoeken">
+  <aside class="page-view-float" aria-label="Loading website visit count" title="Website visits">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg>
     <span id="portfolio-page-views" aria-live="polite">…</span>
   </aside>

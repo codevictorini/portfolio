@@ -8,23 +8,23 @@
     cache: "no-store",
   })
     .then((response) => {
-      if (!response.ok) throw new Error("Teller niet beschikbaar.");
+      if (!response.ok) throw new Error("Counter unavailable.");
       return response.json();
     })
     .then((result) => {
       if (!Number.isSafeInteger(result.totalViews) || result.totalViews < 0) {
-        throw new Error("Ongeldige tellerstand.");
+        throw new Error("Invalid counter value.");
       }
       if (display) {
-        const formatted = new Intl.NumberFormat("nl-BE").format(result.totalViews);
+        const formatted = new Intl.NumberFormat("en").format(result.totalViews);
         display.textContent = formatted;
-        display.parentElement?.setAttribute("aria-label", `${formatted} websitebezoeken`);
+        display.parentElement?.setAttribute("aria-label", `${formatted} website visits`);
       }
     })
     .catch(() => {
       if (display) {
         display.textContent = "—";
-        display.parentElement?.setAttribute("aria-label", "Websitebezoeken niet beschikbaar");
+        display.parentElement?.setAttribute("aria-label", "Website visits unavailable");
       }
     });
 })();

@@ -7,7 +7,7 @@
   if (!form || !status || !submitButton) return;
   if (!config?.url || !config?.publishableKey) {
     submitButton.disabled = true;
-    status.textContent = "Contact is tijdelijk niet beschikbaar.";
+    status.textContent = "Contact is temporarily unavailable.";
     return;
   }
 
@@ -25,7 +25,7 @@
     };
 
     submitButton.disabled = true;
-    status.textContent = "Bericht wordt verstuurd…";
+    status.textContent = "Sending message…";
 
     try {
       const response = await fetch(`${config.url}/functions/v1/contact-owner`, {
@@ -39,16 +39,16 @@
       });
 
       if (response.status === 429) {
-        status.textContent = "Je hebt net al een bericht verstuurd. Probeer het later opnieuw.";
+        status.textContent = "You just sent a message. Please try again later.";
         return;
       }
-      if (!response.ok) throw new Error(`Contactfunctie antwoordde met status ${response.status}.`);
+      if (!response.ok) throw new Error(`Contact function responded with status ${response.status}.`);
 
       form.reset();
-      status.textContent = "Bedankt! Je bericht is verstuurd.";
+      status.textContent = "Thank you! Your message has been sent.";
     } catch (error) {
-      console.error("Het contactbericht kon niet worden verstuurd.", error);
-      status.textContent = "Versturen is niet gelukt. Probeer het later opnieuw.";
+      console.error("The contact message could not be sent.", error);
+      status.textContent = "Sending failed. Please try again later.";
     } finally {
       submitButton.disabled = false;
     }
