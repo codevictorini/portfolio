@@ -1,4 +1,6 @@
 const allowedOrigin = "https://codevictorini.github.io";
+// Alleen bij elke zoveelste bezoek komt er een melding in Discord (niet bij elk bezoek).
+const notifyEveryVisits = 100;
 
 function jsonResponse(origin: string, status: number, body: Record<string, string | number>): Response {
   return new Response(JSON.stringify(body), {
@@ -59,7 +61,9 @@ Deno.serve(async (request: Request): Promise<Response> => {
       return jsonResponse(origin, 503, { error: "Counter unavailable." });
     }
 
-    if (discordWebhookUrl) {
+    if (totalViews % notifyEveryVisits !== 0) {
+      // Geen Discord-melding voor gewone bezoeken.
+    } else if (discordWebhookUrl) {
       try {
         const webhook = new URL(discordWebhookUrl);
         if (webhook.protocol !== "https:" || webhook.hostname !== "discord.com" || !webhook.pathname.startsWith("/api/webhooks/")) {
@@ -76,15 +80,15 @@ Deno.serve(async (request: Request): Promise<Response> => {
                   url: "https://codevictorini.github.io/portfolio/",
                   icon_url: "https://codevictorini.github.io/portfolio/assets/favicon.png",
                 },
-                title: "Nieuw websitebezoek",
-                description: `## Bezoek #${new Intl.NumberFormat("nl-BE").format(totalViews)}\nEr is een nieuwe paginaweergave geregistreerd.`,
+                title: "Nieuwe mijlpaal voor je website",
+                description: `## ${new Intl.NumberFormat("nl-BE").format(totalViews)} bezoeken\nJe portfolio heeft een nieuwe mijlpaal bereikt.`,
                 color: 0x171717,
                 fields: [
                   { name: "Totaal", value: `**${new Intl.NumberFormat("nl-BE").format(totalViews)}** bezoeken`, inline: true },
                   { name: "Type", value: "Portfolio", inline: true },
                 ],
                 thumbnail: { url: "https://codevictorini.github.io/portfolio/assets/favicon.png" },
-                footer: { text: "Victorini’s Work · Elke paginalading telt mee" },
+                footer: { text: `Victorini’s Work · Melding bij elke ${notifyEveryVisits} bezoeken` },
                 timestamp: new Date().toISOString(),
               }],
               allowed_mentions: { parse: [] },
