@@ -1,11 +1,14 @@
 const allowedOrigin = "https://codevictorini.github.io";
 const cacheMs = 6 * 60 * 60 * 1000;
+// Na een mislukte poging (bv. de store toont nog geen aantal) probeert de functie het pas na dit interval opnieuw.
+const retryMs = 30 * 60 * 1000;
 
 // Vaste lijst: de functie haalt alleen deze pagina's op.
 const extensions: Record<string, string> = {
   yalsify: "https://chromewebstore.google.com/detail/smartschool-yalsify/milkjfkemfcabnobbbobmimndgbfgmcp?hl=en",
   "smartschool-mod": "https://chromewebstore.google.com/detail/smartschool-mod/ljckdkmlkanjmldpecjahangpfnpaldh?hl=en",
   puntklik: "https://chromewebstore.google.com/detail/gidgeobfhgfbofcidaaolchabbibcbbj?hl=en",
+  samurai: "https://chromewebstore.google.com/detail/dafdmaejjdlepjfkfdlpjfafjihhmaid?hl=en",
 };
 
 type Row = { slug: string; users: number; updated_at: string };
@@ -89,11 +92,18 @@ Deno.serve(async (request: Request): Promise<Response> => {
 
     await Promise.all(stale.map(async (slug) => {
       const users = await fetchStoreUsers(extensions[slug]);
+      let row: Row;
       if (users === null) {
         console.error("Gebruikersaantal kon niet uit de Web Store gelezen worden.", slug);
-        return;
+        // Behoud het oude getal (of 0) en probeer het pas na retryMs opnieuw, zodat bezoekers niet telkens de store raken.
+        row = {
+          slug,
+          users: cached.get(slug)?.users ?? 0,
+          updated_at: new Date(Date.now() - cacheMs + retryMs).toISOString(),
+        };
+      } else {
+        row = { slug, users, updated_at: new Date().toISOString() };
       }
-      const row: Row = { slug, users, updated_at: new Date().toISOString() };
       const write = await fetch(`${supabaseUrl}/rest/v1/extension_user_counts?on_conflict=slug`, {
         method: "POST",
         headers: { ...headers, Prefer: "resolution=merge-duplicates,return=minimal" },
