@@ -96,8 +96,8 @@
    "nl": "Bericht"
   },
   "contact.note": {
-   "en": "Your name/nickname, message and optionally your Discord username are sent to the owner via Supabase. <a href=\"privacy.html\">Read the privacy policy</a>. Don’t put passwords or school details in your message.",
-   "nl": "Je naam/bijnaam, bericht en eventueel je Discord-gebruikersnaam worden via Supabase naar de owner verstuurd. <a href=\"privacy.html\">Lees het privacybeleid</a>. Zet geen wachtwoorden of schoolgegevens in je bericht."
+   "en": "Your name/nickname, chosen topic, message and optionally your Discord username are sent to the owner via Supabase. <a href=\"privacy.html\">Read the privacy policy</a>. Don’t put passwords or school details in your message.",
+   "nl": "Je naam/bijnaam, gekozen onderwerp, bericht en eventueel je Discord-gebruikersnaam worden via Supabase naar de owner verstuurd. <a href=\"privacy.html\">Lees het privacybeleid</a>. Zet geen wachtwoorden of schoolgegevens in je bericht."
   },
   "footer.back": {
    "en": "Back to portfolio",
@@ -312,8 +312,8 @@
    "nl": "Wat gebeurt er als je contact opneemt?"
   },
   "pv.p1": {
-   "en": "When you submit the form, your name or nickname and your message are sent through a Supabase Edge Function to the site owner on Discord, so that I can reply to you. You can optionally fill in a Discord username as well; it is only sent along if you fill in that field. You don’t have to enter an email address. The content of your message is not stored in the Supabase database.",
-   "nl": "Als je het formulier instuurt, worden je naam of bijnaam en je bericht via een Supabase Edge Function naar de beheerder in Discord gestuurd om je te kunnen antwoorden. Je kunt optioneel ook een Discord-gebruikersnaam invullen; die wordt alleen meegestuurd als je dat veld invult. Je hoeft geen e-mailadres in te vullen. De inhoud van je bericht wordt niet in de Supabase-database opgeslagen."
+   "en": "When you submit the form, your name or nickname, the topic you choose and your message are sent through a Supabase Edge Function to the site owner on Discord, so that I can reply to you. You can optionally fill in a Discord username as well; it is only sent along if you fill in that field. You don’t have to enter an email address. The content of your message is not stored in the Supabase database.",
+   "nl": "Als je het formulier instuurt, worden je naam of bijnaam, het gekozen onderwerp en je bericht via een Supabase Edge Function naar de beheerder in Discord gestuurd om je te kunnen antwoorden. Je kunt optioneel ook een Discord-gebruikersnaam invullen; die wordt alleen meegestuurd als je dat veld invult. Je hoeft geen e-mailadres in te vullen. De inhoud van je bericht wordt niet in de Supabase-database opgeslagen."
   },
   "pv.p2": {
    "en": "To limit spam, the function uses a hashed network identifier. The same sender can send at most one message per minute. Old hashes are deleted on a new request after 24 hours. Supabase and Discord process data according to their <a href=\"https://supabase.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">privacy policy</a> and <a href=\"https://discord.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">privacy policy</a>. Discord receives the name/nickname and the message text. The owner keeps no copy on this website; the message stays in Discord until it is deleted there.",
@@ -534,6 +534,18 @@
   "footer.cursor": {
    "en": "Cursor by",
    "nl": "Cursor van"
+  },
+  "contact.topic": {
+   "en": "What is your message about?",
+   "nl": "Waar gaat je bericht over?"
+  },
+  "contact.topic_placeholder": {
+   "en": "Choose a topic…",
+   "nl": "Kies een onderwerp…"
+  },
+  "contact.topic_other": {
+   "en": "Other",
+   "nl": "Anders"
   }
  },
  "pages": {

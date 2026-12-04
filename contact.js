@@ -20,7 +20,7 @@
     const payload = {
       name: String(formData.get("name") || "").trim(),
       discordUsername: String(formData.get("discordUsername") || "").trim(),
-      message: String(formData.get("message") || "").trim(),
+      message: `[Onderwerp: ${String(formData.get("topic") || "").trim()}]\n${String(formData.get("message") || "").trim()}`,
       company: String(formData.get("company") || "").trim(),
       source: "Portfolio",
     };
